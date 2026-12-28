@@ -6,13 +6,23 @@
 <title>VoiceStudio AI — Create Voices, Podcasts, Audiobooks, Dubbing & Music</title>
 <meta name="description" content="VoiceStudio AI is a complete AI audio creation workspace: text to speech, voice cloning, dubbing, podcasts, audiobooks, music and a browser audio editor.">
 <meta name="theme-color" content="#0E1015">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VoiceStudio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="responsive.css">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-180.png">
+<!-- Fonts load without blocking the page; if offline, the app falls back to system fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=2.0.0">
+<link rel="stylesheet" href="responsive.css?v=2.0.0">
 </head>
-<body>
+<body class="on-landing">
+<a class="skip-link" href="#view-root">Skip to content</a>
 
 <!-- =========================================================
      LANDING (marketing entry — hides once "Start Creating" is used)
@@ -51,8 +61,8 @@
     <div class="feature-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="2" height="4"/><rect x="7" y="6" width="2" height="12"/><rect x="11" y="3" width="2" height="18"/><rect x="15" y="8" width="2" height="8"/><rect x="19" y="11" width="2" height="3"/></svg><h3>Audio Editor</h3><p>Trim, split, fade and mix your recordings directly in the browser.</p></div>
   </div>
 
-  <p style="margin-top:44px;font-size:11.5px;color:var(--text-faint);max-width:480px;">Runs fully in DEMO MODE until an AI provider is connected — see Settings → API Configuration. No API keys are ever stored in this page's code.</p>
-  <p style="margin-top:10px;font-size:11.5px;color:var(--text-faint);">App developed by Anil Sharma, Former General Manager, Central Bank of India.</p>
+  <p style="margin-top:44px;font-size:11.5px;color:var(--text-faint);max-width:480px;">Free to use with no sign-up: Listen, the Audio Editor and the offline music composer work on your device. AI voices, cloning and dubbing need an AI provider connected in Settings → API Configuration. No API keys are ever stored in this page's code.</p>
+  <p style="margin-top:10px;font-size:11.5px;color:var(--text-faint);">App developed by Anil Sharma, Former General Manager, Central Bank of India. · Version 2.0.0</p>
 </section>
 
 <!-- =========================================================
@@ -113,8 +123,8 @@
       </div>
     </div>
     <div class="topbar-right">
-      <span class="demo-pill" id="mode-pill"><span>DEMO MODE</span></span>
-      <button class="icon-btn" id="topbar-theme" aria-label="Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
+      <span class="demo-pill" id="mode-pill" title="No AI provider connected — free on-device features only"><span>DEMO MODE</span></span>
+      <button class="icon-btn" id="topbar-theme" aria-label="Switch light or dark theme"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button>
     </div>
   </header>
 
@@ -127,13 +137,14 @@
         <h1>Create professional audio with AI</h1>
         <p>Jump into a studio module, or pick up one of your recent projects below.</p>
         <div class="quick-actions">
-          <button class="qa-btn" data-view="cloning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Create Voice</button>
+          <button class="qa-btn" data-view="characters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Character Voice</button>
           <button class="qa-btn" data-view="tts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Generate Speech</button>
           <button class="qa-btn" data-view="cloning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Clone Voice</button>
           <button class="qa-btn" data-view="podcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Create Podcast</button>
           <button class="qa-btn" data-view="audiobook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Create Audiobook</button>
           <button class="qa-btn" data-view="dubbing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Dub Audio</button>
           <button class="qa-btn" data-view="music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>Create Music</button>
+          <button class="qa-btn" data-view="editor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Edit Audio</button>
         </div>
         <div class="wave-decor" id="hero-wave"></div>
       </div>
@@ -157,7 +168,7 @@
         <div class="card">
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" width="22" height="22"><path d="M4 15V9a1 1 0 0 1 1-1h3l5-4v16l-5-4H5a1 1 0 0 1-1-1z"/></svg>
           <h3 style="margin-top:10px;">Text to Speech</h3>
-          <p style="font-size:13px;">Turn a script into natural speech in 25+ languages.</p>
+          <p style="font-size:13px;">Turn a script into speech in 24 languages — free with your device's voices.</p>
           <button class="btn btn-sm" data-view="tts">Open</button>
         </div>
         <div class="card">
@@ -186,7 +197,7 @@
           <div class="field">
             <label for="tts-text">Text</label>
             <textarea id="tts-text" placeholder="Type or paste the script you want to turn into speech…">Welcome to VoiceStudio AI — create professional audio in minutes.</textarea>
-            <div class="field-hint"><span id="tts-charcount">0</span> characters</div>
+            <div class="field-hint" id="tts-charcount">0 characters</div>
           </div>
 
           <div class="field-row">
@@ -195,9 +206,14 @@
               <select id="tts-lang"></select>
             </div>
             <div class="field">
-              <label for="tts-voice">Voice</label>
-              <select id="tts-voice"></select>
+              <label for="tts-device-voice">Device voice (for Listen)</label>
+              <select id="tts-device-voice"><option value="">Automatic</option></select>
             </div>
+          </div>
+          <p class="field-hint" id="tts-voice-hint" style="margin-top:-8px;margin-bottom:14px;"></p>
+          <div class="field">
+            <label for="tts-voice">AI provider voice (used by Generate when a provider is connected)</label>
+            <select id="tts-voice"></select>
           </div>
 
           <div class="field">
@@ -217,21 +233,21 @@
 
           <div class="field-row">
             <div class="field">
-              <label>Speed <span class="slider-val" id="tts-speed-val">1.0x</span></label>
+              <label for="tts-speed">Speed <span class="slider-val" id="tts-speed-val">1.00x</span></label>
               <input type="range" id="tts-speed" min="0.5" max="2" step="0.05" value="1">
             </div>
             <div class="field">
-              <label>Pitch <span class="slider-val" id="tts-pitch-val">0</span></label>
+              <label for="tts-pitch">Pitch <span class="slider-val" id="tts-pitch-val">0</span></label>
               <input type="range" id="tts-pitch" min="-10" max="10" step="1" value="0">
             </div>
           </div>
           <div class="field-row">
             <div class="field">
-              <label>Volume <span class="slider-val" id="tts-volume-val">100%</span></label>
+              <label for="tts-volume">Volume <span class="slider-val" id="tts-volume-val">100%</span></label>
               <input type="range" id="tts-volume" min="0" max="100" step="1" value="100">
             </div>
             <div class="field">
-              <label for="tts-emotion">Emotion</label>
+              <label for="tts-emotion">Emotion (small speed/pitch change for device voices)</label>
               <select id="tts-emotion">
                 <option>Neutral</option><option>Happy</option><option>Sad</option><option>Excited</option><option>Calm</option><option>Serious</option><option>Empathetic</option>
               </select>
@@ -244,18 +260,19 @@
           </div>
 
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn btn-primary" id="tts-generate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l16 9-16 9V3z"/></svg>Generate Speech</button>
-            <button class="btn" id="tts-preview">Preview</button>
-            <button class="btn btn-ghost" id="tts-add-project">Add to Project</button>
+            <button class="btn btn-primary" id="tts-preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3l16 9-16 9V3z"/></svg>🔊 Listen (free)</button>
+            <button class="btn" id="tts-stop">⏹ Stop</button>
+            <button class="btn btn-teal" id="tts-generate">Generate Speech</button>
+            <button class="btn btn-ghost" id="tts-add-project">Save to My Projects</button>
           </div>
           <p id="tts-status" class="field-hint" style="margin-top:10px;"></p>
         </div>
 
         <div class="card">
           <h3 style="font-size:14px;">Output</h3>
-          <p style="font-size:12.5px;">Preview uses your browser's built-in speech engine. <span class="badge badge-demo">DEMO MODE</span> exported audio requires a connected TTS provider — see Settings.</p>
+          <p style="font-size:12.5px;"><strong>Listen</strong> uses your device's own voices — real speech, free, works offline. In <span class="badge badge-demo">DEMO MODE</span> a generated clip plays with the device voice; a downloadable audio file (MP3/WAV) needs an AI voice provider (Settings → API).</p>
           <div class="player" id="tts-player">
-            <button class="player-play" id="tts-player-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+            <button class="player-play" id="tts-player-play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
             <div class="player-mid">
               <div class="player-track"><span></span></div>
               <div class="player-times"><span>0:00</span><span>0:00</span></div>
@@ -263,7 +280,7 @@
           </div>
           <div style="margin-top:14px;display:flex;gap:8px;">
             <button class="btn btn-sm" id="tts-download">Download</button>
-            <select class="player-speed" id="tts-player-speed"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+            <select class="player-speed" id="tts-player-speed" aria-label="Playback speed"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
           </div>
         </div>
       </div>
@@ -326,6 +343,7 @@
           </div>
 
           <button class="btn btn-primary btn-block" id="clone-create-btn" disabled>Create Voice</button>
+          <p class="field-hint">In DEMO MODE the voice profile keeps your own sample as its Preview — a real cloned voice needs a voice-cloning provider.</p>
           <p id="clone-status" class="field-hint" style="margin-top:10px;"></p>
         </div>
 
@@ -376,11 +394,20 @@
         <div class="card">
           <h3 style="font-size:14px;">Original</h3>
           <p class="field-hint" id="dub-original-text">No file uploaded yet.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <button class="btn btn-sm" id="dub-play-original" disabled>▶ Play original</button>
+          </div>
+          <label for="dub-original-input" class="field-hint" style="display:block;">What is said in the file (typed by you, or filled in by a transcription provider)</label>
+          <textarea id="dub-original-input" style="min-height:90px;" placeholder="Type or paste the original words here…"></textarea>
           <h3 style="font-size:14px;margin-top:18px;">Translated script</h3>
-          <textarea id="dub-translated-text" readonly style="min-height:110px;" placeholder="Appears after translation…"></textarea>
+          <textarea id="dub-translated-text" style="min-height:110px;" placeholder="Appears after translation — or type/paste your own translation here."></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button class="btn btn-sm btn-teal" id="dub-listen-btn">🔊 Listen in target language (free)</button>
+          </div>
+          <p class="field-hint" id="dub-status"></p>
           <h3 style="font-size:14px;margin-top:18px;">Dubbed audio</h3>
           <div class="player">
-            <button class="player-play" id="dub-player-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+            <button class="player-play" id="dub-player-play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
             <div class="player-mid"><div class="player-track"><span></span></div><div class="player-times"><span>0:00</span><span>0:00</span></div></div>
           </div>
         </div>
@@ -422,18 +449,17 @@
             <button class="btn" id="pod-script-btn">Generate Script</button>
             <button class="btn btn-teal" id="pod-audio-btn">Generate Audio</button>
             <button class="btn" id="pod-listen-btn">🔊 Listen (free)</button>
-            <button class="btn" id="pod-pause-btn" style="display:none;">⏸ Pause</button>
-            <button class="btn" id="pod-stop-btn" style="display:none;">⏹ Stop</button>
           </div>
         </div>
 
         <div class="card">
-          <div id="pod-speaker-cards" class="grid" style="grid-template-columns:1fr 1fr;margin-bottom:16px;"></div>
+          <div id="pod-speaker-cards" class="grid pod-speakers" style="margin-bottom:8px;"></div>
+          <p class="field-hint" style="margin-bottom:14px;">Write each line as <code>HOST 1: …</code>, <code>HOST 2: …</code> — Listen gives every host its own device voice.</p>
           <h3 style="font-size:14px;">Outline / Script</h3>
           <textarea id="pod-script-output" style="min-height:220px;" placeholder="Your outline or script will appear here — edit freely before generating audio."></textarea>
           <div style="display:flex;gap:8px;margin-top:10px;">
-            <button class="btn btn-sm" id="pod-regen-btn">Regenerate Section</button>
-            <button class="btn btn-sm btn-ghost" id="pod-export-btn">Export MP3 / WAV</button>
+            <button class="btn btn-sm" id="pod-regen-btn">Regenerate Script</button>
+            <button class="btn btn-sm btn-ghost" id="pod-export-btn">Download</button>
           </div>
         </div>
       </div>
@@ -453,29 +479,33 @@
             <textarea id="ab-text" style="min-height:160px;" placeholder="Paste your manuscript text here, or upload a file below…"></textarea>
           </div>
           <div class="field">
-            <label for="ab-file">Upload TXT / PDF / DOCX</label>
-            <input type="file" id="ab-file" accept=".txt,.pdf,.doc,.docx">
+            <label for="ab-file">Upload TXT / PDF / Word (.docx) / ePub</label>
+            <input type="file" id="ab-file" accept=".txt,.md,.pdf,.docx,.epub,text/plain,application/pdf,application/epub+zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            <div class="field-hint" id="ab-file-hint">Text-based PDFs, Word .docx and ePub books are read on your device. Your manuscript is kept on this device while you work.</div>
           </div>
           <div class="field-row">
-            <div class="field"><label>Speed <span class="slider-val" id="ab-speed-val">1.0x</span></label><input type="range" id="ab-speed" min="0.5" max="2" step="0.05" value="1"></div>
+            <div class="field"><label for="ab-speed">Speed <span class="slider-val" id="ab-speed-val">1.00x</span></label><input type="range" id="ab-speed" min="0.5" max="2" step="0.05" value="1"></div>
             <div class="field"><label for="ab-lang">Language</label><select id="ab-lang"></select></div>
           </div>
-          <div class="field"><label for="ab-pause">Pause between paragraphs (ms)</label><input type="number" id="ab-pause" value="500" min="0" max="4000" step="50"></div>
+          <div class="field-row">
+            <div class="field"><label for="ab-pause">Pause between paragraphs (ms)</label><input type="number" id="ab-pause" value="500" min="0" max="4000" step="50"></div>
+            <div class="field"><label for="ab-device-voice">Device voice (for Listen)</label><select id="ab-device-voice"><option value="">Automatic</option></select></div>
+          </div>
           <button class="btn btn-primary btn-block" id="ab-split-btn">Split into Chapters</button>
         </div>
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
             <h3 style="font-size:14px;margin:0;">Chapters</h3>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm" id="ab-pause-btn" style="display:none;">⏸ Pause</button>
-              <button class="btn btn-sm" id="ab-stop-btn" style="display:none;">⏹ Stop</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm" id="ab-resume-btn" hidden>▶ Resume</button>
               <button class="btn btn-sm btn-teal" id="ab-generate-all-btn">Generate All</button>
-              <button class="btn btn-sm btn-danger" id="ab-delete-btn">🗑 Delete Book</button>
+              <button class="btn btn-sm btn-danger" id="ab-delete-btn">🗑 Clear Book</button>
             </div>
           </div>
+          <div class="checkbox-row" style="margin-bottom:6px;"><input type="checkbox" id="ab-continue" checked><label for="ab-continue" style="font-weight:400;font-size:13px;">Keep reading into the next chapter</label></div>
           <div id="ab-chapter-list"><div class="empty-state">Split your manuscript to see chapters here.</div></div>
-          <button class="btn btn-block" id="ab-combine-btn" style="margin-top:14px;" disabled>Combine Chapters into Audiobook</button>
+          <button class="btn btn-block" id="ab-combine-btn" style="margin-top:14px;" disabled>Save Audiobook to My Projects</button>
         </div>
       </div>
     </section>
@@ -496,7 +526,7 @@
           </div>
           <div class="field-row">
             <div class="field"><label for="mus-tempo">Tempo (BPM) <span class="slider-val" id="mus-tempo-val">100</span></label><input type="range" id="mus-tempo" min="50" max="180" step="1" value="100"></div>
-            <div class="field"><label for="mus-duration">Duration (seconds)</label><input type="number" id="mus-duration" value="60" min="10" max="600"></div>
+            <div class="field"><label for="mus-duration">Duration (seconds)</label><input type="number" id="mus-duration" value="60" min="10" max="180"><div class="field-hint">Offline composer: 10–180 seconds.</div></div>
           </div>
           <div class="field-row">
             <div class="field"><label for="mus-lang">Language</label><select id="mus-lang"></select></div>
@@ -504,17 +534,17 @@
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-primary" id="mus-generate-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l16 9-16 9V3z"/></svg>Generate</button>
-            <button class="btn" id="mus-regen-btn">Regenerate</button>
+            <button class="btn" id="mus-regen-btn">New Variation</button>
           </div>
         </div>
         <div class="card">
           <h3 style="font-size:14px;">Preview</h3>
           <div class="waveform" id="mus-waveform"></div>
           <div class="player" style="margin-top:10px;">
-            <button class="player-play" id="mus-player-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+            <button class="player-play" id="mus-player-play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
             <div class="player-mid"><div class="player-track"><span></span></div><div class="player-times"><span>0:00</span><span>0:00</span></div></div>
           </div>
-          <p class="field-hint" style="margin-top:12px;">Generated tracks are <span class="badge badge-demo">DEMO MODE</span> placeholders until a music provider is connected. Licensing terms always follow that provider's own license — never assumed as royalty-free here.</p>
+          <p class="field-hint" id="mus-status" style="margin-top:12px;">In <span class="badge badge-demo">DEMO MODE</span> Generate composes a real instrumental backing track on your device with VoiceStudio's built-in rule-based composer (not AI, no vocals). With a music provider connected, that provider's own license terms apply — never assumed as royalty-free here.</p>
           <button class="btn btn-sm" id="mus-download-btn" style="margin-top:6px;">Download</button>
         </div>
       </div>
@@ -568,12 +598,12 @@
             <div class="field"><label for="char-lang">Language</label><select id="char-lang"></select></div>
           </div>
           <button class="btn btn-primary btn-block" id="char-generate-btn">Generate Character Voice</button>
-          <button class="btn btn-block" id="char-listen-btn" style="margin-top:8px;">🔊 Listen (free, browser voice)</button>
+          <button class="btn btn-block" id="char-listen-btn" style="margin-top:8px;">🔊 Listen (free, device voice)</button>
         </div>
         <div class="card">
           <h3 style="font-size:14px;">Preview</h3>
           <div class="player">
-            <button class="player-play" id="char-player-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+            <button class="player-play" id="char-player-play" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
             <div class="player-mid"><div class="player-track"><span></span></div><div class="player-times"><span>0:00</span><span>0:00</span></div></div>
           </div>
           <button class="btn btn-sm btn-teal btn-block" id="char-save-btn" style="margin-top:14px;">Save to My Voices</button>
@@ -591,53 +621,83 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
           <div>
             <h3 style="font-size:14px;margin-bottom:2px;">Timeline</h3>
-            <p class="field-hint" style="margin:0;">Import audio or record directly, then trim, split and mix.</p>
+            <p class="field-hint" style="margin:0;">Import or record audio. Tap the waveform to move the playhead; set a selection to cut, keep or play part of the clip. All editing happens on your device.</p>
           </div>
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <label class="btn btn-sm" for="edit-import" style="cursor:pointer;">Import Audio</label>
-            <input type="file" id="edit-import" accept="audio/*" style="display:none;">
+            <input type="file" id="edit-import" accept="audio/*,video/*" class="visually-hidden">
             <button class="btn btn-sm" id="edit-record-btn">Record</button>
           </div>
         </div>
 
         <div class="timeline" style="margin-top:16px;">
-          <div class="timeline-ruler"><span>00:00</span><span>00:30</span><span>01:00</span><span>01:30</span><span>02:00</span></div>
-          <div class="timeline-track" id="edit-track">
+          <div class="timeline-ruler" id="edit-ruler"><span>0:00</span><span>—</span><span>—</span><span>—</span><span>—</span></div>
+          <div class="timeline-track" id="edit-track" role="slider" tabindex="0" aria-label="Playhead position" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
             <div class="timeline-clip" id="edit-clip"><span></span></div>
-            <div class="timeline-cursor"></div>
+            <div class="timeline-sel" id="edit-sel" hidden></div>
+            <div class="timeline-cursor" id="edit-cursor"></div>
+          </div>
+          <div class="edit-time"><span id="edit-pos">0:00.0</span> / <span id="edit-len">0:00.0</span></div>
+        </div>
+
+        <div class="edit-toolbar" aria-label="Playback">
+          <button class="btn btn-sm" id="edit-play">▶ Play</button>
+          <button class="btn btn-sm" id="edit-pause">⏸ Pause</button>
+          <button class="btn btn-sm" id="edit-stop">⏹ Stop</button>
+          <button class="btn btn-sm" id="edit-play-sel">▶ Play selection</button>
+        </div>
+
+        <div class="sel-box">
+          <div class="field-row">
+            <div class="field"><label for="edit-sel-start">Selection start <span class="slider-val" id="edit-sel-start-val">0:00.0</span></label><input type="range" id="edit-sel-start" min="0" max="0" step="0.01" value="0"></div>
+            <div class="field"><label for="edit-sel-end">Selection end <span class="slider-val" id="edit-sel-end-val">0:00.0</span></label><input type="range" id="edit-sel-end" min="0" max="0" step="0.01" value="0"></div>
+          </div>
+          <div class="edit-toolbar" style="margin-top:0;">
+            <button class="btn btn-sm" id="edit-sel-at-start">Start = playhead</button>
+            <button class="btn btn-sm" id="edit-sel-at-end">End = playhead</button>
+            <button class="btn btn-sm" id="edit-sel-all">Select all</button>
           </div>
         </div>
 
-        <div class="edit-toolbar">
-          <button class="btn btn-sm" id="edit-play">Play</button>
-          <button class="btn btn-sm" id="edit-pause">Pause</button>
-          <button class="btn btn-sm" id="edit-stop">Stop</button>
-          <span style="width:1px;background:var(--border);align-self:stretch;"></span>
-          <button class="btn btn-sm" id="edit-trim">Trim</button>
-          <button class="btn btn-sm" id="edit-cut">Cut</button>
-          <button class="btn btn-sm" id="edit-split">Split</button>
-          <button class="btn btn-sm" id="edit-merge">Merge</button>
+        <div class="edit-toolbar" aria-label="Edit">
+          <button class="btn btn-sm" id="edit-cut" title="Delete the selected part">✂ Cut selection</button>
+          <button class="btn btn-sm" id="edit-crop" title="Keep only the selected part">Keep selection</button>
+          <button class="btn btn-sm" id="edit-split" title="Save the two halves as separate projects">Split at playhead</button>
+          <label class="btn btn-sm" for="edit-merge-file" style="cursor:pointer;" title="Add another audio file to the end">Merge (add file at end)</label>
+          <input type="file" id="edit-merge-file" accept="audio/*,video/*" class="visually-hidden">
+          <button class="btn btn-sm" id="edit-trim">Trim silence</button>
           <button class="btn btn-sm" id="edit-fadein">Fade In</button>
           <button class="btn btn-sm" id="edit-fadeout">Fade Out</button>
-          <span style="width:1px;background:var(--border);align-self:stretch;"></span>
-          <button class="btn btn-sm" id="edit-undo">Undo</button>
-          <button class="btn btn-sm" id="edit-redo">Redo</button>
+          <button class="btn btn-sm" id="edit-normalize">Normalize volume</button>
+          <button class="btn btn-sm" id="edit-noise">Reduce noise (basic)</button>
+          <span class="toolbar-sep" aria-hidden="true"></span>
+          <button class="btn btn-sm" id="edit-undo">↶ Undo</button>
+          <button class="btn btn-sm" id="edit-redo">↷ Redo</button>
         </div>
 
         <div class="field-row">
-          <div class="field"><label>Volume <span class="slider-val" id="edit-volume-val">100%</span></label><input type="range" id="edit-volume" min="0" max="100" value="100"></div>
-          <div class="field"><label>Playback speed</label><select id="edit-speed"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></div>
+          <div class="field"><label for="edit-volume">Volume <span class="slider-val" id="edit-volume-val">100%</span></label><input type="range" id="edit-volume" min="0" max="150" value="100"><div class="field-hint">Applied to playback and to the exported file (above 100% boosts quiet audio).</div></div>
+          <div class="field"><label for="edit-speed">Playback speed</label><select id="edit-speed"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select><div class="field-hint">Listening only — the export keeps normal speed.</div></div>
         </div>
         <div class="field-row">
-          <div class="field checkbox-row"><input type="checkbox" id="edit-mute"><label for="edit-mute">Mute</label></div>
-          <div class="field checkbox-row"><input type="checkbox" id="edit-noise"><label for="edit-noise">Noise reduction (placeholder)</label></div>
+          <div class="field checkbox-row"><input type="checkbox" id="edit-mute"><label for="edit-mute">Mute while editing</label></div>
         </div>
-        <div class="field">
-          <label for="edit-bgmusic">Background music</label>
-          <input type="file" id="edit-bgmusic" accept="audio/*">
+        <div class="card card-hi" style="margin-bottom:16px;">
+          <h3 style="font-size:13.5px;">Background music</h3>
+          <div class="field-row">
+            <div class="field"><label for="edit-bgmusic">Music file</label><input type="file" id="edit-bgmusic" accept="audio/*"></div>
+            <div class="field"><label for="edit-bg-level">Music level <span class="slider-val" id="edit-bg-level-val">25%</span></label><input type="range" id="edit-bg-level" min="5" max="80" value="25"></div>
+          </div>
+          <div class="edit-toolbar" style="margin:0;">
+            <button class="btn btn-sm btn-teal" id="edit-bg-mix" disabled>Mix music under the audio</button>
+            <button class="btn btn-sm" id="edit-bg-from-music">Use last Music Studio track</button>
+          </div>
         </div>
-        <button class="btn btn-primary" id="edit-export-btn">Export</button>
-        <p id="edit-status" class="field-hint" style="margin-top:10px;"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="edit-export-btn">Export WAV</button>
+          <button class="btn" id="edit-save-btn">Save to My Projects</button>
+        </div>
+        <p id="edit-status" class="field-hint" style="margin-top:10px;" role="status"></p>
       </div>
     </section>
 
@@ -672,6 +732,7 @@
         <button class="tab-btn active" data-stab="profile">Profile</button>
         <button class="tab-btn" data-stab="app">App</button>
         <button class="tab-btn" data-stab="api">API Configuration</button>
+        <button class="tab-btn" data-stab="data">Backup &amp; Restore</button>
         <button class="tab-btn" data-stab="privacy">Privacy &amp; Terms</button>
         <button class="tab-btn" data-stab="about">About</button>
       </div>
@@ -686,15 +747,15 @@
 
       <div id="settings-app" class="card" style="display:none;">
         <div class="field-row">
-          <div class="field"><label for="set-ui-lang">Interface language</label><select id="set-ui-lang"><option value="en">English</option><option value="hi">हिन्दी (Hindi)</option></select></div>
+          <div class="field"><label for="set-ui-lang">Interface language</label><select id="set-ui-lang"><option value="en">English</option><option value="hi" disabled>हिन्दी (Hindi) — coming soon</option></select></div>
           <div class="field"><label for="set-theme">Theme</label><select id="set-theme"><option value="dark">Dark Mode</option><option value="light">Light Mode</option></select></div>
         </div>
         <div class="field-row">
-          <div class="field"><label for="set-audio-quality">Audio quality</label><select id="set-audio-quality"><option>Standard (44.1kHz)</option><option>High (48kHz)</option><option>Studio (96kHz)</option></select></div>
-          <div class="field"><label for="set-default-speed">Default playback speed</label><select id="set-default-speed"><option>0.5x</option><option>0.75x</option><option selected>1x</option><option>1.25x</option><option>1.5x</option><option>2x</option></select></div>
+          <div class="field"><label for="set-audio-quality">Audio quality (Audio Editor export)</label><select id="set-audio-quality"><option>Standard (44.1kHz)</option><option>High (48kHz)</option><option>Studio (96kHz)</option></select></div>
+          <div class="field"><label for="set-default-speed">Default speed (Listen and players)</label><select id="set-default-speed"><option>0.5x</option><option>0.75x</option><option selected>1x</option><option>1.25x</option><option>1.5x</option><option>2x</option></select></div>
         </div>
         <div class="field-row">
-          <div class="field"><label for="set-default-voice">Default voice</label><select id="set-default-voice"></select></div>
+          <div class="field"><label for="set-default-voice">Default AI provider voice</label><select id="set-default-voice"></select></div>
           <div class="field"><label for="set-default-lang">Default language</label><select id="set-default-lang"></select></div>
         </div>
         <button class="btn btn-primary" id="set-app-save">Save Preferences</button>
@@ -715,7 +776,21 @@
           <label for="set-demo-mode">Run in DEMO MODE (no backend calls — simulated results only)</label>
         </div>
         <button class="btn btn-primary" id="set-api-save">Save API Configuration</button>
-        <p class="field-hint" style="margin-top:12px;">See <code>/api/README.md</code> in the project files for endpoint contracts and how to connect a real provider.</p>
+        <p class="field-hint" style="margin-top:12px;">The backend endpoints this app calls (<code>/tts</code>, <code>/clone</code>, <code>/voice</code>, <code>/transcribe</code>, <code>/translate</code>, <code>/dubbing</code>, <code>/podcast/…</code>, <code>/audiobook/…</code>, <code>/music</code>, <code>/music/lyrics</code>) are listed in README.md. Never paste a secret API key here — keys belong on your backend.</p>
+      </div>
+
+      <div id="settings-data" class="card" style="display:none;">
+        <h3 style="font-size:14px;">Back up your work</h3>
+        <p style="font-size:13px;">Your projects, voices and audio are stored only in this browser. Clearing browser data, changing phones or resetting the phone would remove them. Download a backup file now and then, and keep it safe (for example in Google Drive or iCloud Files).</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="set-backup-btn">⬇ Download backup</button>
+          <label class="btn" for="set-restore-file" style="cursor:pointer;">⬆ Restore from backup</label>
+          <input type="file" id="set-restore-file" accept=".json,application/json" class="visually-hidden">
+        </div>
+        <div class="checkbox-row" style="margin-top:12px;"><input type="checkbox" id="set-restore-settings"><label for="set-restore-settings" style="font-weight:400;font-size:13px;">Also restore settings (theme, defaults, API address)</label></div>
+        <p class="field-hint" id="set-data-status" role="status"></p>
+        <p class="field-hint">Restoring only adds items that are missing on this device — it never deletes or overwrites anything.</p>
+        <p class="field-hint" id="set-data-usage"></p>
       </div>
 
       <div id="settings-privacy" class="card" style="display:none;">
@@ -727,8 +802,9 @@
 
       <div id="settings-about" class="card" style="display:none;">
         <h3 style="font-size:14px;">About VoiceStudio AI</h3>
-        <p style="font-size:13px;">Version 1.0.0 · A provider-agnostic AI audio creation workspace — text to speech, voice cloning, dubbing, podcasts, audiobooks, music and a browser audio editor, all from one interface.</p>
+        <p style="font-size:13px;">Version <strong id="about-version">2.0.0</strong> · A provider-agnostic AI audio creation workspace — text to speech, voice cloning, dubbing, podcasts, audiobooks, music and a browser audio editor, all from one interface.</p>
         <p style="font-size:13px;color:var(--text-dim);">App developed by <strong>Anil Sharma</strong>, Former General Manager, Central Bank of India.</p>
+        <button class="btn btn-sm" id="about-show-landing">Show the welcome page</button>
       </div>
     </section>
 
@@ -750,22 +826,24 @@
 
       <div id="help-topics">
         <details class="help-item" open>
-          <summary>What is DEMO MODE, and why do some sounds sound like a beep?</summary>
+          <summary>What works free, and what needs an AI provider?</summary>
           <div class="help-body">
-            <p>This app is built to work fully offline with <strong>no AI subscription required</strong>. Until you connect a paid AI provider (Settings → API Configuration), every "Generate" action returns a short placeholder tone instead of real AI-generated speech or music — clearly labeled <strong>DEMO MODE</strong> everywhere it appears. This is intentional: the app never pretends a placeholder is real AI output.</p>
-            <p>Buttons labeled <strong>🔊 Listen (free)</strong> are different — those genuinely speak using your phone's own built-in voice (no placeholder, no provider needed), so you can hear real, real-time narration for free.</p>
+            <p><strong>Free on your device, no sign-up, works offline:</strong> every <strong>🔊 Listen</strong> button (your phone's own voices, 24 languages if installed), the Audio Editor (cut, keep, split, merge, fades, normalize, basic noise reduction, background music, WAV export), the offline music composer, reading PDF / Word / ePub files, and backup &amp; restore.</p>
+            <p><strong>Needs an AI provider (Settings → API Configuration):</strong> downloadable AI voices (MP3/WAV), real voice cloning, automatic transcription and translation for dubbing, AI-written scripts and lyrics, and AI-composed songs with vocals.</p>
+            <p>Until a provider is connected the app is in <span class="badge badge-demo">DEMO MODE</span>: "Generate" buttons give you a result that plays with your device voice (marked "Device voice"), never a fake file.</p>
           </div>
         </details>
 
         <details class="help-item">
           <summary>Text to Speech — how do I use it?</summary>
           <div class="help-body">
-            <p>Go to <strong>Text to Speech</strong>, type or paste your script, choose a language and voice category, and adjust speed/pitch/volume/emotion if you like.</p>
-            <ul>
-              <li><strong>Preview</strong> — speaks it right now using your browser's real voice engine. Genuinely real, free.</li>
-              <li><strong>Generate Speech</strong> — creates a saved audio clip added to your player and My Projects (a DEMO placeholder tone unless a provider is connected).</li>
-              <li><strong>Download</strong> — saves the generated clip as a file.</li>
-            </ul>
+            <ol>
+              <li>Type or paste your text and choose a <strong>Language</strong>.</li>
+              <li>Pick a <strong>Device voice</strong> (or leave it on Automatic). The app remembers your choice for each language.</li>
+              <li>Tap <strong>🔊 Listen (free)</strong>. Speed, pitch, volume, emotion and the pause between sentences all apply. Use the bar at the bottom to pause, skip or stop.</li>
+              <li><strong>Save to My Projects</strong> keeps it so you can play it again later.</li>
+            </ol>
+            <p>If a language says "no voice installed", add it on your phone: iPhone → Settings → Accessibility → Spoken Content → Voices; Android → Settings → Text-to-speech → install voice data.</p>
           </div>
         </details>
 
@@ -777,16 +855,17 @@
               <li>Choose <strong>Upload audio</strong> or <strong>Record voice</strong> (record needs microphone permission).</li>
               <li>Give the voice a name and description, choose a language.</li>
               <li>Tick the consent checkbox — <strong>Create Voice</strong> stays greyed out until you do.</li>
-              <li>Tap <strong>Create Voice</strong>. In DEMO MODE this saves a voice profile with no audio yet (real cloned audio needs a paid provider).</li>
+              <li>Tap <strong>Create Voice</strong>. In DEMO MODE this saves a voice profile whose Preview plays your own sample; a real cloned voice needs a voice-cloning provider.</li>
             </ol>
-            <p>Use <strong>Download sample</strong> anytime to save your raw recording as a real file, independent of cloning.</p>
+            <p>Use <strong>Download sample</strong> anytime to save your raw recording as a real file (iPhone recordings save as .m4a).</p>
           </div>
         </details>
 
         <details class="help-item">
           <summary>AI Dubbing — how does it work?</summary>
           <div class="help-body">
-            <p>Upload an audio or video file, pick a target language and voice, then tap <strong>Start Dubbing</strong>. The app walks through Upload → Transcribe → Translate → Voice → Sync → Finalise, and plays/saves the result. Real transcription and translation require a connected provider — otherwise these steps use labeled DEMO placeholder text and audio.</p>
+            <p>Upload an audio or video file, pick a target language and voice, then tap <strong>Start Dubbing</strong>. With a provider connected the app transcribes, translates and re-voices it automatically.</p>
+            <p>In DEMO MODE the app cannot listen to or translate the file by itself, so you can type the original words and your translation into the two boxes. <strong>🔊 Listen in target language</strong> then reads your translation aloud with a device voice for that language.</p>
           </div>
         </details>
 
@@ -795,32 +874,34 @@
           <div class="help-body">
             <ol>
               <li>Fill in title, topic, description, number of speakers, and style.</li>
-              <li>Tap <strong>Generate Outline</strong>, then <strong>Generate Script</strong> — edit the text freely.</li>
-              <li>Tap <strong>🔊 Listen (free)</strong> to hear it read aloud right now with two alternating browser voices for HOST 1 / HOST 2 — genuinely real and free. Use <strong>⏸ Pause</strong> / <strong>⏹ Stop</strong> to control playback.</li>
-              <li>Tap <strong>Generate Audio</strong> to save an episode file to My Projects (DEMO placeholder unless a provider is connected).</li>
+              <li>Tap <strong>Generate Outline</strong>, then <strong>Generate Script</strong> (DEMO templates until a provider is connected) — or write your own script.</li>
+              <li>Start each line with <code>HOST 1:</code>, <code>HOST 2:</code> and so on. Choose a <strong>device voice for each host</strong> in the cards above the script.</li>
+              <li>Tap <strong>🔊 Listen (free)</strong> to hear the conversation, each host in their own voice.</li>
+              <li><strong>Generate Audio</strong> saves the episode to My Projects.</li>
             </ol>
           </div>
         </details>
 
         <details class="help-item">
-          <summary>Audiobook Studio — can I upload a PDF or eBook?</summary>
+          <summary>Audiobook Studio — can I upload a PDF, Word file or eBook?</summary>
           <div class="help-body">
-            <p>Yes — <strong>text-based</strong> PDFs work directly:</p>
             <ol>
-              <li>Tap <strong>Upload TXT / PDF / DOCX</strong> and choose your PDF — the app extracts the real text automatically (free, in your browser, via pdf.js).</li>
-              <li>Tap <strong>Split into Chapters</strong>.</li>
-              <li>Tap <strong>🔊 Listen (free)</strong> on any chapter to hear it read aloud for real, right now. <strong>⏸ Pause</strong> / <strong>⏹ Stop</strong> control playback.</li>
-              <li><strong>Generate</strong>/<strong>Generate All</strong> then <strong>Combine Chapters</strong> saves a full audiobook to My Projects (DEMO placeholder audio unless a provider is connected).</li>
-              <li><strong>🗑 Delete Book</strong> clears the current manuscript so you can start a different one.</li>
+              <li>Upload a <strong>.txt, text-based .pdf, Word .docx or .epub</strong> file, or paste text. Files are read on your device.</li>
+              <li>Tap <strong>Split into Chapters</strong>. Headings like "Chapter 1", "Chapter One", "CHAPTER IV", "Part 2" or "अध्याय 3" are found automatically; Word headings and ePub sections are used when available; text before the first chapter is kept as "Introduction".</li>
+              <li>Tap <strong>🔊 Listen</strong> on any chapter. With "Keep reading into the next chapter" ticked it carries on through the book, and <strong>▶ Resume</strong> continues where you stopped.</li>
+              <li><strong>Save Audiobook to My Projects</strong> keeps the whole book so you can play it later.</li>
+              <li><strong>🗑 Clear Book</strong> empties the workspace for a new book.</li>
             </ol>
-            <p><strong>Scanned/photo PDFs won't work</strong> — only PDFs with real selectable text. DOCX and EPUB aren't supported yet; convert to PDF or TXT first.</p>
+            <p><strong>Scanned/photo PDFs</strong> contain pictures of text, not text, so they can't be read. Older .doc files should be saved as .docx or PDF first.</p>
           </div>
         </details>
 
         <details class="help-item">
           <summary>Music Studio & Lyrics — how do I use them?</summary>
           <div class="help-body">
-            <p>In <strong>Lyric Generator</strong>, describe a topic/mood/genre and tap <strong>Generate Lyrics</strong>; tap <strong>Use in Music Studio</strong> to send them across. In <strong>Music</strong>, set genre/mood/tempo/duration and tap <strong>Generate</strong>. Real composed music requires a connected provider — DEMO MODE gives a short placeholder clip, and never claims royalty-free or commercial rights on your behalf.</p>
+            <p>In <strong>Music</strong>, set genre, mood, tempo and duration, then tap <strong>Generate</strong>. Without a provider, VoiceStudio composes a real instrumental backing track on your device (chords, bass, melody and drums, or drone and tabla-style rhythm for Indian, Devotional and Meditation). It is rule-based, not AI, and has no vocals. <strong>New Variation</strong> gives a different tune with the same settings; <strong>Download</strong> saves a WAV file.</p>
+            <p>The track can be used as background music in the Audio Editor (<strong>Use last Music Studio track</strong>).</p>
+            <p>In <strong>Lyric Generator</strong>, DEMO MODE fills a simple template that follows your chosen song structure; connect a language provider for AI-written lyrics.</p>
           </div>
         </details>
 
@@ -829,43 +910,46 @@
           <div class="help-body">
             <p>Describe the character (or tap one of the example chips), then:</p>
             <ul>
-              <li><strong>🔊 Listen (free, browser voice)</strong> — reads a sample line right now using your phone's own voice, nudged by words in your description (e.g. "deep," "child," "robot"). Real and free.</li>
-              <li><strong>Generate Character Voice</strong> — saves a DEMO placeholder clip unless a provider is connected.</li>
-              <li><strong>Save to My Voices</strong> — keeps it in your voice library for reuse.</li>
+              <li><strong>🔊 Listen (free, device voice)</strong> — reads a sample line, with speed and pitch nudged by words in your description ("deep", "child", "robot") and the Emotion you pick.</li>
+              <li><strong>Generate Character Voice</strong> — with a provider, creates the AI voice; in DEMO MODE it prepares the same device-voice sample.</li>
+              <li><strong>Save to My Voices</strong> — keeps it in your voice library.</li>
             </ul>
           </div>
         </details>
 
         <details class="help-item">
-          <summary>Audio Editor — what actually works here?</summary>
-          <div class="help-body">
-            <p>Import a file or record directly. These are genuinely real, not placeholders:</p>
-            <ul>
-              <li><strong>Trim</strong> — automatically trims silence from the start/end.</li>
-              <li><strong>Fade In / Fade Out</strong> — real gain envelope applied to your actual audio.</li>
-              <li><strong>Export</strong> — downloads a real WAV file with your volume level baked in.</li>
-            </ul>
-            <p><strong>Cut / Split / Merge</strong> need a range-selection tool this build doesn't have yet — tapping them says so honestly rather than pretending to work.</p>
-          </div>
-        </details>
-
-        <details class="help-item">
-          <summary>My Projects — Play/Export isn't working on some cards</summary>
-          <div class="help-body">
-            <p>Anything you genuinely generate (speech, podcast episode, audiobook, music, audio edit) is saved for real and Play/Export will work on it, including after reopening the app.</p>
-            <p>A few sample cards (Morning Motivation, Business Podcast, etc.) are demo placeholders that never had real audio — Play will honestly tell you that rather than doing nothing silently.</p>
-            <p>Use the <strong>•••</strong> menu on any card to delete it.</p>
-          </div>
-        </details>
-
-        <details class="help-item">
-          <summary>Settings — what should I check first?</summary>
+          <summary>Audio Editor — what can I do?</summary>
           <div class="help-body">
             <ul>
-              <li><strong>App tab → Check available voices</strong> — shows exactly which languages your phone can speak for free right now (useful for Hindi/regional languages).</li>
-              <li><strong>API Configuration</strong> — where you'd connect a real paid AI provider later. Optional — the app works fully without it.</li>
-              <li>No API key is ever stored in this page's code, in DEMO MODE or otherwise.</li>
+              <li><strong>Selection:</strong> set Start and End with the sliders (or "Start = playhead" / "End = playhead"), then <strong>Cut selection</strong> to delete it or <strong>Keep selection</strong> to keep only that part.</li>
+              <li><strong>Split at playhead</strong> saves the two halves as two projects. <strong>Merge</strong> adds another file to the end.</li>
+              <li><strong>Trim silence</strong>, <strong>Fade In/Out</strong>, <strong>Normalize volume</strong> and <strong>Reduce noise (basic)</strong> — basic means it removes low hum and quietens hiss between words; it is not studio-grade AI cleaning.</li>
+              <li><strong>Background music:</strong> pick a file (or your last Music Studio track), set the level, then <strong>Mix</strong>.</li>
+              <li><strong>Undo / Redo</strong> keep the last 20 steps. <strong>Export WAV</strong> downloads the result at the quality chosen in Settings → App.</li>
+              <li>Any audio project can be opened here from its <strong>•••</strong> menu in My Projects.</li>
             </ul>
+          </div>
+        </details>
+
+        <details class="help-item">
+          <summary>My Projects — Play, Download and the ••• menu</summary>
+          <div class="help-body">
+            <p><strong>Play</strong> plays the project (tap again to stop). Projects marked "Device voice" are read aloud by your phone; their <strong>Download</strong> gives the script as a .txt file. Audio projects download as audio files.</p>
+            <p>The <strong>•••</strong> menu has Duplicate, Open in Audio Editor and Delete. Cards marked <strong>Sample</strong> are examples and can be deleted.</p>
+          </div>
+        </details>
+
+        <details class="help-item">
+          <summary>How do I keep my work safe or move it to another phone?</summary>
+          <div class="help-body">
+            <p>Go to <strong>Settings → Backup &amp; Restore → Download backup</strong>. It saves one file with all projects, voices and audio. On the other phone (or after clearing the browser) use <strong>Restore from backup</strong>. Nothing is uploaded anywhere.</p>
+          </div>
+        </details>
+
+        <details class="help-item">
+          <summary>Does it work offline? Can I install it?</summary>
+          <div class="help-body">
+            <p>Yes. After the first visit the app opens without internet. On iPhone use Safari → Share → <strong>Add to Home Screen</strong>; on Android use Chrome's menu → <strong>Install app</strong>. Reading PDFs needs internet the first time (the PDF reader is downloaded once, then kept).</p>
           </div>
         </details>
 
@@ -873,9 +957,9 @@
           <summary>Nothing plays / no sound at all — what do I check?</summary>
           <div class="help-body">
             <ol>
-              <li>Check your phone's physical silent/mute switch, and volume.</li>
-              <li>Confirm the DEMO MODE pill isn't hiding an actual error — check Settings → App → Check available voices to confirm your device has speech voices at all.</li>
-              <li>Very long text can occasionally interrupt on some browsers — try a shorter chapter/section first.</li>
+              <li>Check your phone's silent/mute switch and volume — on iPhone, device voices are silent when the ring switch is on silent.</li>
+              <li>Settings → App → <strong>Check available voices</strong> shows which languages your device can speak.</li>
+              <li>If speech stops, tap Stop on the bottom bar and Listen again.</li>
             </ol>
           </div>
         </details>
@@ -886,18 +970,18 @@
 </div>
 
 <!-- Bottom navigation (mobile) -->
-<nav class="bottom-nav" id="bottom-nav">
+<nav class="bottom-nav" id="bottom-nav" aria-label="Main sections">
   <button class="bn-item active" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Home</button>
   <button class="bn-item" data-view="tts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15V9a1 1 0 0 1 1-1h3l5-4v16l-5-4H5a1 1 0 0 1-1-1z"/></svg>TTS</button>
   <button class="bn-item" data-view="podcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 8v8l7-4-7-4z"/></svg>Podcast</button>
   <button class="bn-item" data-view="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>Projects</button>
-  <button class="bn-item bn-more" id="bn-more-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</button>
+  <button class="bn-item bn-more" id="bn-more-btn" aria-label="More sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</button>
 </nav>
 
 <!-- New project modal -->
 <div class="modal-overlay" id="new-project-modal">
-  <div class="modal">
-    <div class="modal-head"><h3 style="margin:0;font-size:15.5px;">New Project</h3><button class="icon-btn" id="modal-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="New project">
+    <div class="modal-head"><h3 style="margin:0;font-size:15.5px;">New Project</h3><button class="icon-btn" id="modal-close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="field"><label for="np-name">Project name</label><input type="text" id="np-name" placeholder="Untitled project"></div>
     <div class="field"><label for="np-type">Type</label>
       <select id="np-type"><option>Voice</option><option>Speech</option><option>Podcast</option><option>Audiobook</option><option>Dubbing</option><option>Music</option><option>Character</option><option>Audio Edit</option></select>
@@ -906,21 +990,37 @@
   </div>
 </div>
 
-<div id="toast-root"></div>
+<!-- Shared "now speaking" bar for every Listen button (v2.0.0) -->
+<div class="speech-bar" id="speech-bar" role="region" aria-label="Speech playback" hidden>
+  <div class="speech-bar-text"><strong id="speech-bar-label">Speaking</strong><span id="speech-bar-progress"></span></div>
+  <div class="speech-bar-btns">
+    <button class="btn btn-sm" id="speech-bar-prev" aria-label="Previous sentence">⏮</button>
+    <button class="btn btn-sm" id="speech-bar-toggle">⏸ Pause</button>
+    <button class="btn btn-sm" id="speech-bar-next" aria-label="Next sentence">⏭</button>
+    <button class="btn btn-sm btn-danger" id="speech-bar-stop">⏹ Stop</button>
+  </div>
+</div>
 
-<script src="storage.js"></script>
-<script src="audio.js"></script>
-<script src="recorder.js"></script>
-<script src="settings.js"></script>
-<script src="api-client.js"></script>
-<script src="tts-service.js"></script>
-<script src="voice-service.js"></script>
-<script src="dubbing-service.js"></script>
-<script src="podcast-service.js"></script>
-<script src="audiobook-service.js"></script>
-<script src="music-service.js"></script>
-<script src="projects.js"></script>
-<script src="ui.js"></script>
-<script src="app.js"></script>
+<div id="toast-root" aria-live="polite"></div>
+
+<!-- ?v= numbers make phones fetch the new files after an update instead of an old cached copy. -->
+<script src="storage.js?v=2.0.0"></script>
+<script src="audio.js?v=2.0.0"></script>
+<script src="speech.js?v=2.0.0"></script>
+<script src="docreader.js?v=2.0.0"></script>
+<script src="music-engine.js?v=2.0.0"></script>
+<script src="recorder.js?v=2.0.0"></script>
+<script src="settings.js?v=2.0.0"></script>
+<script src="api-client.js?v=2.0.0"></script>
+<script src="tts-service.js?v=2.0.0"></script>
+<script src="voice-service.js?v=2.0.0"></script>
+<script src="dubbing-service.js?v=2.0.0"></script>
+<script src="podcast-service.js?v=2.0.0"></script>
+<script src="audiobook-service.js?v=2.0.0"></script>
+<script src="music-service.js?v=2.0.0"></script>
+<script src="projects.js?v=2.0.0"></script>
+<script src="backup.js?v=2.0.0"></script>
+<script src="ui.js?v=2.0.0"></script>
+<script src="app.js?v=2.0.0"></script>
 </body>
 </html>

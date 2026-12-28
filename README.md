@@ -1,115 +1,82 @@
-# VoiceStudio AI
+# VoiceStudio AI — version 2.0.0
 
 **Create Voices • Podcasts • Audiobooks • Dubbing • Music**
 
-VoiceStudio AI is a provider-agnostic, browser-based AI audio creation workspace. It runs entirely client-side (HTML5 / CSS3 / vanilla ES6+), works offline as an installable PWA, and is architected so real AI providers can be plugged in behind a clean service layer without touching the interface.
+VoiceStudio AI is a browser-based audio workspace. It runs entirely on the user's device (HTML5 / CSS3 / plain JavaScript, no build step), works offline as an installable app, and can later be connected to real AI providers through a backend, without changing the interface.
+
+App developed by Anil Sharma, Former General Manager, Central Bank of India.
 
 ---
 
-## 1. Project structure
+## 1. Files (all in the repository root — no folders)
 
-```
-/
-├── index.html
-├── manifest.json
-├── service-worker.js
-├── README.md
-│
-├── css/
-│   ├── style.css          # design tokens + all component styles
-│   └── responsive.css     # tablet/mobile breakpoints, bottom nav
-│
-├── js/
-│   ├── app.js              # boot + per-module event wiring
-│   ├── ui.js                # navigation, toasts, modal, dashboard/project rendering
-│   ├── audio.js             # waveform rendering, player binding, WAV helpers
-│   ├── recorder.js          # MediaRecorder wrapper (mic recording)
-│   ├── projects.js          # project + voice CRUD (localStorage)
-│   ├── storage.js           # localStorage/IndexedDB layer + shared constants
-│   ├── settings.js          # settings get/set, demo-mode flag, API_BASE_URL
-│   └── services/
-│       ├── api-client.js        # shared fetch helper + demo-mode simulation
-│       ├── tts-service.js       # generateSpeech()
-│       ├── voice-service.js     # cloneVoice(), generateCharacterVoice()
-│       ├── dubbing-service.js   # transcribeAudio(), translateText(), dubAudio()
-│       ├── podcast-service.js   # generateOutline(), generateScript(), generatePodcastAudio()
-│       ├── audiobook-service.js # splitIntoChapters(), generateChapterAudio(), combineChapters()
-│       └── music-service.js     # generateMusic(), generateLyrics()
-│
-├── assets/
-│   ├── icons/               # PWA icons (SVG + PNG, generated placeholders)
-│   └── images/
-│
-└── api/
-    └── README.md             # backend contract for connecting real AI providers
-```
+| File | What it does |
+|---|---|
+| `index.html` | The page: every studio, settings and help |
+| `style.css`, `responsive.css` | Look and phone layout |
+| `app.js` | Starts the app and wires every studio |
+| `ui.js` | Navigation, messages, project and voice cards |
+| `speech.js` | **New in 2.0.0** — free "Listen" engine using the device's own voices (24 languages) |
+| `audio.js` | Players, waveform, recording helpers and all Audio Editor operations |
+| `music-engine.js` | **New in 2.0.0** — offline rule-based composer for backing tracks |
+| `docreader.js` | **New in 2.0.0** — reads Word (.docx) and ePub files on the device |
+| `backup.js` | **New in 2.0.0** — backup and restore of all projects, voices and audio |
+| `storage.js`, `projects.js`, `settings.js` | Saving data on the device, projects and voices, settings |
+| `recorder.js` | Microphone recording |
+| `api-client.js` and `*-service.js` | One file per AI capability; DEMO MODE or a connected backend |
+| `service-worker.js`, `manifest.json` | Offline use and "Add to Home Screen" |
+| `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png` | App icons (PNG icons are needed by iPhone and Android) |
+| `CHANGELOG.md` | What changed in each version |
 
-## 2. Running locally
+## 2. Deploying to GitHub Pages
 
-No build step is required.
+1. Upload all the files above to the root of the repository (replace the old ones with the same names).
+2. Settings → Pages → deploy from the main branch, root folder.
+3. Open the site once with internet; after that it also opens offline.
 
-1. Open `index.html` directly in a modern browser, **or**
-2. Serve the folder with any static file server for full PWA behaviour (service workers require `http://` / `https://`, not `file://`):
-   ```bash
-   npx serve .
-   # or
-   python3 -m http.server 8080
-   ```
-3. Visit the local URL, click **Start Creating**, and explore every module. The app runs in **DEMO MODE** by default — no AI provider is required to test the interface.
+When you change any file later, raise the version number in `service-worker.js` (`VERSION`) and in the `?v=` numbers in `index.html`, so phones fetch the new files.
 
-## 3. Deploying to GitHub Pages
+## 3. What works free, on the device, with no API key
 
-1. Push this folder to a GitHub repository (root, or a `docs/` folder).
-2. In the repo, go to **Settings → Pages**, choose the branch/folder, and save.
-3. GitHub Pages serves static files only — it cannot host the `/api` backend. Deploy that separately (see below) and point **Settings → API Configuration → API_BASE_URL** at it.
+- **🔊 Listen** everywhere (Text to Speech, Podcast, Audiobook, Dubbing, Character Voices, My Projects) with the device's own voices — 24 languages if the voice is installed on the phone, chosen per language and remembered. Long texts are read sentence by sentence with Pause / Resume / Skip / Stop on a shared bar.
+- **DEMO MODE results are real**: "Generate" saves a project that plays with the device voice (marked "Device voice"). Download gives the script as a .txt, because device voices cannot be saved as audio files by browsers.
+- **Audio Editor**: import or record; selection with Cut, Keep, Play selection; Split at playhead (saves two projects); Merge another file; Trim silence; Fade in/out; Normalize; basic noise reduction; background music mixing; Undo/Redo (20 steps); WAV export at 44.1 / 48 / 96 kHz.
+- **Music Studio**: a real instrumental backing track composed on the device from genre, mood, tempo and duration (10–180 s), with New Variation and WAV download. Rule-based, not AI, no vocals.
+- **Audiobook Studio**: reads TXT, text-based PDF (pdf.js, downloaded once), Word .docx and ePub; smart chapter detection; continuous reading with Resume; the manuscript is kept on the device while working.
+- **Voice Cloning (demo)**: records or uploads a consented sample and keeps it as the voice profile's preview.
+- **Backup & Restore** of everything as one .json file.
+- Installable app, offline use, light/dark theme.
 
-## 4. Connecting a backend
+## 4. What needs an AI provider (backend)
 
-This app never puts secret API keys in client-side code. Instead:
+Downloadable AI speech (MP3/WAV), real voice cloning, automatic transcription and translation for dubbing, AI-written outlines, scripts and lyrics, AI songs with vocals.
 
-1. Stand up a small backend (Node/Express, Python/FastAPI, Cloudflare Workers, etc.) that exposes the endpoints listed in `api/README.md`.
-2. Store your real provider keys (speech, voice cloning, transcription, translation, music) as backend environment variables/secrets — never in this repository.
-3. In the app, go to **Settings → API Configuration**, set `API_BASE_URL` to your backend's base URL, and uncheck **Run in DEMO MODE**.
-4. Every service module (`js/services/*.js`) will now call your backend instead of simulating results.
+This app never puts secret API keys in client-side code. Put provider keys on your own backend, then set **Settings → API Configuration → API_BASE_URL** and untick DEMO MODE. The app sends `POST` JSON requests to these paths on that address:
 
-## 5. Connecting real AI providers
+| Path | Request (JSON) | Expected answer (JSON) |
+|---|---|---|
+| `/tts` | text, language, voiceId, speed, pitch, volume, emotion, pauseMs | `{ audioUrl, durationSec }` |
+| `/clone` | name, description, language | `{ voiceId, name, previewUrl }` |
+| `/voice` | name, description, age, gender, emotion, language | `{ voiceId, name, audioUrl, durationSec }` |
+| `/transcribe` | fileName, language | `{ text, detectedLanguage }` |
+| `/translate` | text, targetLanguage | `{ translatedText }` |
+| `/dubbing` | translatedText, targetVoiceId, targetLanguage | `{ audioUrl, durationSec }` |
+| `/podcast/outline`, `/podcast/script` | title, topic, description, speakers, audience, style, tone | `{ outline }` / `{ script }` |
+| `/podcast/audio` | the same plus script | `{ audioUrl, durationSec }` |
+| `/audiobook/chapter`, `/audiobook/combine` | chapter text / chapter list, narrator | `{ audioUrl, durationSec }` |
+| `/music`, `/music/lyrics` | description, genre, mood, tempo, duration, vocal / topic, structure | `{ audioUrl, durationSec, licenseNote }` / `{ lyrics }` |
 
-Each service module exposes one clean function per capability (`generateSpeech`, `cloneVoice`, `transcribeAudio`, `translateText`, `generateMusic`, `generatePodcastAudio`, …). To swap providers:
+## 5. Data and privacy
 
-- Implement the matching endpoint in your backend (see `api/README.md` for the expected request/response shape).
-- No frontend code changes are required — the UI only ever talks to `VSApiClient`, which talks to your `API_BASE_URL`.
-- You can mix providers freely: one provider for speech, another for translation, another for music, etc.
+Projects, voices, settings and audio are stored only in this browser (localStorage for small records, IndexedDB for audio and long texts). Nothing is uploaded unless a backend is connected. All of Anil Sharma's apps on `anilrajhor-dot.github.io` share one browser storage area; VoiceStudio only uses keys that start with `vs_` and its own IndexedDB database, and the storage meter counts only VoiceStudio's own data.
 
----
+## 6. Safety & responsible use
 
-## WHAT IS FUNCTIONAL NOW (in the browser, with no backend)
-
-- Full navigation across every module, responsive from desktop to mobile (bottom nav + off-canvas sidebar)
-- Dashboard with live stats and recent projects, pulled from local storage
-- Real microphone recording (Web Audio API + MediaRecorder) with a live waveform, used in Voice Cloning and the Audio Editor
-- A genuinely working Text-to-Speech **preview** using the browser's built-in `speechSynthesis` engine
-- Project management: create, rename, duplicate, delete, search, filter, sort — persisted in `localStorage` (metadata) and `IndexedDB` (audio blobs)
-- Voice library: save cloned and character voices locally, preview and delete them
-- Audiobook manuscript splitting into chapters (pure client-side text processing)
-- Audio Editor timeline UI: import, record, trim/cut/split/merge/fade controls, volume, speed, background-music slot, export of whatever is loaded
-- PWA installability (manifest + service worker), dark/light theme, offline app-shell caching
-- Every AI-generation action (Generate Speech, Clone Voice, Dub, Podcast script/audio, Audiobook chapter audio, Music, Character voice, Lyrics) works end-to-end in **DEMO MODE**: it returns a real, playable placeholder audio clip (a short synthesized tone rendered locally) and clearly labeled demo text, so the whole workflow — including error states — can be tested with no backend at all. Demo output is never presented as real AI-generated content.
-
-## WHAT REQUIRES AN AI API / BACKEND
-
-- Real synthesized speech in a connected provider's voices (beyond the local browser-preview)
-- Actual voice cloning from a sample (creating a genuinely new synthetic voice)
-- Real speech-to-text transcription and text translation for dubbing
-- AI-written podcast outlines/scripts, AI-generated character voice audio, and AI-composed music/lyrics
-- PDF/DOCX text extraction for the Audiobook Studio (currently `.txt` and pasted text work fully client-side)
-- Noise reduction in the Audio Editor (currently a labeled placeholder toggle)
-- Cloud sync / multi-device storage, accounts, subscriptions, payments, and an admin/usage dashboard (the app is architected for these — see `api/README.md` — but none are implemented client-side, by design)
-
----
-
-## Safety & responsible use
-
-- Voice cloning requires an explicit consent checkbox before any clone request is sent.
+- Voice cloning requires an explicit consent tick before any clone request is sent.
 - Character voices are for fictional use; the app is not designed to imitate a real, identifiable person without authorization.
-- Generated music is never labeled royalty-free, commercial-use-clear, or unlimited unless your connected provider's own license actually says so.
-- No fake success states: every generation action either shows a clearly labeled DEMO MODE result or a real result — never a success message with nothing behind it.
+- Generated music is never labelled royalty-free or commercially cleared; a connected provider's own license applies.
+- No fake success states: results are either real (device voice, on-device audio) or come from a connected provider.
+
+## 7. Browser support
+
+Tested in Chromium (desktop and a 390-pixel phone-sized window). Word/ePub reading needs Chrome/Edge 80+, Safari 16.4+ (iPhone iOS 16.4+) or Firefox 113+. Which languages "Listen" can speak depends on the voices installed on each phone (Settings → App → Check available voices).
