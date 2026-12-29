@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — service-worker.js  (v2.4.0)
+   VoiceStudio AI — service-worker.js  (v2.5.0)
    Makes the app open offline and installable.
 
    v2.0.0 changes:
@@ -15,7 +15,7 @@
    Bump VERSION whenever any shipped file changes.
    ========================================================= */
 
-const VERSION = '2.4.0';
+const VERSION = '2.5.0';
 const CACHE_NAME = 'voicestudio-ai-v' + VERSION;
 const RUNTIME = 'voicestudio-ai-runtime';
 const Q = '?v=' + VERSION;
@@ -48,7 +48,8 @@ const APP_SHELL = [
   './projects.js' + Q,
   './backup.js' + Q,
   './ui.js' + Q,
-  './app.js' + Q
+  './app.js' + Q,
+  './update.js' + Q
 ];
 const RUNTIME_HOSTS = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -76,10 +77,13 @@ self.addEventListener('fetch', (event) => {
   // Never cache calls to a connected AI backend — always go to the network.
   if (url.pathname.includes('/api/')) return;
 
+  // The "is there a new version?" check must always reach the server.
+  if (url.searchParams.has('check')) return;
+
   // The app page: network first (gets updates), cached copy when offline.
   if (req.mode === 'navigate'){
     event.respondWith(
-      fetch(req).then((res) => {
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {
         if (res && res.ok && /\/(index\.html)?$/.test(url.pathname)){ const copy = res.clone(); caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)); }
         return res;
       }).catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))

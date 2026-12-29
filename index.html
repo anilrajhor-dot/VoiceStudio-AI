@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=2.4.0">
-<link rel="stylesheet" href="responsive.css?v=2.4.0">
+<link rel="stylesheet" href="style.css?v=2.5.0">
+<link rel="stylesheet" href="responsive.css?v=2.5.0">
 </head>
 <body class="on-landing">
 <a class="skip-link" href="#view-root">Skip to content</a>
@@ -62,7 +62,7 @@
   </div>
 
   <p style="margin-top:44px;font-size:11.5px;color:var(--text-faint);max-width:480px;">Free to use with no sign-up: Listen, the Audio Editor and the offline music composer work on your device. AI voices, cloning and dubbing need an AI provider connected in Settings → API Configuration. No API keys are ever stored in this page's code.</p>
-  <p style="margin-top:10px;font-size:11.5px;color:var(--text-faint);">App developed by Anil Sharma, Former General Manager, Central Bank of India. · Version 2.4.0</p>
+  <p style="margin-top:10px;font-size:11.5px;color:var(--text-faint);">Developed by <strong>Anil Sharma</strong>, Former General Manager, Central Bank of India · <span class="ver-chip">Version <span class="ver-num">2.5.0</span></span></p>
 </section>
 
 <!-- =========================================================
@@ -839,7 +839,7 @@
 
       <div id="settings-about" class="card" style="display:none;">
         <h3 style="font-size:14px;">About VoiceStudio AI</h3>
-        <p style="font-size:13px;">Version <strong id="about-version">2.4.0</strong> · A provider-agnostic AI audio creation workspace — text to speech, voice cloning, dubbing, podcasts, audiobooks, music and a browser audio editor, all from one interface.</p>
+        <p style="font-size:13px;">Version <strong id="about-version">2.5.0</strong> · A provider-agnostic AI audio creation workspace — text to speech, voice cloning, dubbing, podcasts, audiobooks, music and a browser audio editor, all from one interface.</p>
         <p style="font-size:13px;color:var(--text-dim);">App developed by <strong>Anil Sharma</strong>, Former General Manager, Central Bank of India.</p>
         <button class="btn btn-sm" id="about-show-landing">Show the welcome page</button>
       </div>
@@ -1004,7 +1004,18 @@
       </div>
     </section>
 
+    <footer class="app-credit">Developed by <strong>Anil Sharma</strong>, Former General Manager, Central Bank of India<br><span class="ver-chip">Version <span class="ver-num">2.5.0</span></span></footer>
+
   </main>
+</div>
+
+<!-- v2.5.0: highlighted notice for a new version -->
+<div class="update-bar" id="update-bar" role="status" hidden>
+  <span id="update-text"></span>
+  <span class="update-actions">
+    <button class="btn btn-sm" id="update-now-btn" hidden>Update now</button>
+    <button class="btn btn-sm btn-ghost" id="update-close-btn">Close</button>
+  </span>
 </div>
 
 <!-- Bottom navigation (mobile) -->
@@ -1042,24 +1053,25 @@
 <div id="toast-root" aria-live="polite"></div>
 
 <!-- ?v= numbers make phones fetch the new files after an update instead of an old cached copy. -->
-<script src="storage.js?v=2.4.0"></script>
-<script src="audio.js?v=2.4.0"></script>
-<script src="speech.js?v=2.4.0"></script>
-<script src="docreader.js?v=2.4.0"></script>
-<script src="music-engine.js?v=2.4.0"></script>
-<script src="recorder.js?v=2.4.0"></script>
-<script src="settings.js?v=2.4.0"></script>
-<script src="api-client.js?v=2.4.0"></script>
-<script src="tts-service.js?v=2.4.0"></script>
-<script src="voice-service.js?v=2.4.0"></script>
-<script src="dubbing-service.js?v=2.4.0"></script>
-<script src="podcast-service.js?v=2.4.0"></script>
-<script src="audiobook-service.js?v=2.4.0"></script>
-<script src="offline-voice.js?v=2.4.0"></script>
-<script src="music-service.js?v=2.4.0"></script>
-<script src="projects.js?v=2.4.0"></script>
-<script src="backup.js?v=2.4.0"></script>
-<script src="ui.js?v=2.4.0"></script>
-<script src="app.js?v=2.4.0"></script>
+<script src="storage.js?v=2.5.0"></script>
+<script src="audio.js?v=2.5.0"></script>
+<script src="speech.js?v=2.5.0"></script>
+<script src="docreader.js?v=2.5.0"></script>
+<script src="music-engine.js?v=2.5.0"></script>
+<script src="recorder.js?v=2.5.0"></script>
+<script src="settings.js?v=2.5.0"></script>
+<script src="api-client.js?v=2.5.0"></script>
+<script src="tts-service.js?v=2.5.0"></script>
+<script src="voice-service.js?v=2.5.0"></script>
+<script src="dubbing-service.js?v=2.5.0"></script>
+<script src="podcast-service.js?v=2.5.0"></script>
+<script src="audiobook-service.js?v=2.5.0"></script>
+<script src="offline-voice.js?v=2.5.0"></script>
+<script src="music-service.js?v=2.5.0"></script>
+<script src="projects.js?v=2.5.0"></script>
+<script src="backup.js?v=2.5.0"></script>
+<script src="ui.js?v=2.5.0"></script>
+<script src="app.js?v=2.5.0"></script>
+<script src="update.js?v=2.5.0"></script>
 </body>
 </html>

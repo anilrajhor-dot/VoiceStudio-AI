@@ -1,12 +1,12 @@
 /* =========================================================
-   VoiceStudio AI — settings.js  (v2.4.0)
+   VoiceStudio AI — settings.js  (v2.5.0)
    Reads/writes the settings object in VSStorage. Exposes a
    small API that the AI service layer (js/services/*) checks
    before every call: apiBaseUrl + demoMode decide whether a
    service simulates a result or calls a real backend.
    ========================================================= */
 
-const VS_VERSION = '2.4.0';
+const VS_VERSION = '2.5.0';
 
 const VSSettings = (() => {
   const DEFAULTS = {

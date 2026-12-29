@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — offline-voice.js  (v2.4.0)
+   VoiceStudio AI — offline-voice.js  (v2.5.0)
    On-device voices that SAVE speech as audio files.
 
    Device voices (speech.js) can only speak aloud; browsers do
@@ -31,7 +31,7 @@ const VSOfflineVoice = (() => {
   const PHON = ['https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/', 'https://unpkg.com/@diffusionstudio/piper-wasm@1.0.0/build/'];
   const LAME = ['https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js', 'https://unpkg.com/lamejs@1.2.1/lame.min.js'];
   const ENGINE_MB = 30;
-  const WORKER_URL = 'offline-voice-worker.js?v=2.4.0';
+  const WORKER_URL = 'offline-voice-worker.js?v=2.5.0';
 
   /* Voices per app language. "mirror: false" = only on the official Piper repository. */
   const VOICES = [

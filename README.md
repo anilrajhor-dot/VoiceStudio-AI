@@ -1,4 +1,4 @@
-# VoiceStudio AI — version 2.4.0
+# VoiceStudio AI — version 2.5.0
 
 **Create Voices • Podcasts • Audiobooks • Dubbing • Music**
 

@@ -1,5 +1,11 @@
 # VoiceStudio AI — Changelog
 
+## 2.5.0 — 29 December 2026
+
+### Added
+- **Developer credit and version on every screen.**
+- **New-version highlight**: a bar with "Update now" when a newer version is on the server, and "Updated to version …" the first time you open it after an update.
+
 ## 2.4.0 — 29 December 2026
 
 ### Fixed

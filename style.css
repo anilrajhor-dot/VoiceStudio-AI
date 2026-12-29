@@ -588,3 +588,15 @@ select, input, textarea{ max-width:100%; }
 @media (max-width: 640px){
   .chapter-row{ flex-direction:column; align-items:stretch; }
 }
+
+/* ---- v2.5.0: developer credit and new-version highlight ---- */
+.app-credit{ text-align:center; font-size:11.5px; line-height:1.9; color:var(--text-faint); margin-top:28px; }
+.ver-chip{ display:inline-block; padding:0 8px; border-radius:20px; border:1px solid var(--border); white-space:nowrap; }
+.ver-chip.is-new{ background:var(--amber); border-color:var(--amber); color:#1A1200; font-weight:700; }
+.update-bar{ position:fixed; left:12px; right:12px; top:calc(10px + env(safe-area-inset-top, 0px)); z-index:1000; max-width:560px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:12px 14px; border-radius:12px;
+  background:var(--amber); color:#1A1200; font-size:13.5px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,.4); }
+.update-bar[hidden]{ display:none; }
+.update-actions{ display:flex; gap:8px; margin-left:auto; }
+.update-bar .btn{ background:#1A1200; border-color:#1A1200; color:#fff; }
+.update-bar .btn-ghost{ background:transparent; color:#1A1200; }
