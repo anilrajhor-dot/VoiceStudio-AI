@@ -56,7 +56,12 @@
   .hero-panel h1{ font-size: 22px; }
   .wave-decor{ display:none; }
 
-  .demo-pill span{ display:none; }
+  .demo-pill{ font-size:10.5px; padding:4px 8px; } /* v2.0.0: keep the word "DEMO MODE" visible on phones (v1 showed only a dot) */
+  .pod-speakers{ grid-template-columns: 1fr; }
+  #proj-grid, #recent-projects, #voice-studio-voices{ grid-template-columns: 1fr; } /* project cards have three buttons — one card per row on phones */
+  #toast-root{ left:12px; right:12px; bottom: calc(var(--bottomnav-h) + 14px + env(safe-area-inset-bottom, 0px)); }
+  .speech-bar{ bottom: calc(var(--bottomnav-h) + 10px + env(safe-area-inset-bottom, 0px)); }
+  .edit-toolbar .btn{ flex: 1 1 auto; }
 
   /* Bottom navigation */
   .bottom-nav{

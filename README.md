@@ -1,4 +1,4 @@
-# VoiceStudio AI — version 2.0.0
+# VoiceStudio AI — version 2.1.0
 
 **Create Voices • Podcasts • Audiobooks • Dubbing • Music**
 
@@ -38,6 +38,7 @@ When you change any file later, raise the version number in `service-worker.js` 
 
 ## 3. What works free, on the device, with no API key
 
+- **9 built-in voices** (male, female, narrator, news, teacher, friendly, professional, child, character) that choose a matching male or female voice installed on the phone — preview them all in Voice Studio.
 - **🔊 Listen** everywhere (Text to Speech, Podcast, Audiobook, Dubbing, Character Voices, My Projects) with the device's own voices — 24 languages if the voice is installed on the phone, chosen per language and remembered. Long texts are read sentence by sentence with Pause / Resume / Skip / Stop on a shared bar.
 - **DEMO MODE results are real**: "Generate" saves a project that plays with the device voice (marked "Device voice"). Download gives the script as a .txt, because device voices cannot be saved as audio files by browsers.
 - **Audio Editor**: import or record; selection with Cut, Keep, Play selection; Split at playhead (saves two projects); Merge another file; Trim silence; Fade in/out; Normalize; basic noise reduction; background music mixing; Undo/Redo (20 steps); WAV export at 44.1 / 48 / 96 kHz.

@@ -1,5 +1,21 @@
 # VoiceStudio AI — Changelog
 
+## 2.1.0 — 29 December 2026
+
+### Fixed
+- **Male, female and other voices did not change the free voice.** Choosing Arjun (male), Meera (female), Rhea (narrator), Vikram (news), Sunita (teacher), Kabir (friendly), Alia (professional), Chintu (child) or Draco (character), or tapping a voice-category chip, only mattered with a paid provider; Listen always used the same device voice. Each built-in voice now picks a male or female voice installed on the phone for that language and its own speaking style (speed and pitch). If the phone has no male (or female) voice for a language, the app uses the voice it has with a lower (or higher) pitch and says so on screen.
+- The Voice list and the category chips in Text to Speech are now one choice and stay in step.
+- Podcast hosts now default to a male and a female voice (HOST 1 Arjun, HOST 2 Meera, HOST 3 Vikram, HOST 4 Alia), each shown with the device voice it will use.
+- Audiobook narrator, Dubbing voice and Character Voices (words like "woman", "king", "grandmother" in the description) now choose a male or female device voice too.
+- **Audiobook:** a first sentence that began with "Introduction", "Preface" or "Foreword" was taken as a chapter heading, so it was read as a title. Such words now count as a heading only on a short line that is not a sentence (Hindi प्रस्तावना / भूमिका also recognised). Chapter titles no longer get a doubled full stop.
+
+### Added
+- **Voice Studio → Built-in voices:** all 9 voices with a Preview button each, the device voice each one uses, and "Preview all voices one after another".
+- Settings → App → Check available voices now shows which voices are male or female.
+
+### Tested
+- Every built-in voice in English and Hindi picks the expected male/female voice; a 15-chapter book (600+ sentences) is read from the first to the last sentence in order, both from the chapter list and from the saved project; a single chapter is read start to end when "Keep reading" is off.
+
 ## 2.0.0 — 28 December 2026
 
 ### Fixed

@@ -4,7 +4,7 @@
    accent + teal waveform accent, Space Grotesk / Inter type.
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+/* v2.0.0: fonts are now linked from index.html without blocking the first paint (was @import here). */
 
 :root{
   color-scheme: dark;
@@ -507,3 +507,57 @@ input[type=range]{ flex:1; accent-color: var(--teal); }
 .help-body li{ margin-bottom:4px; }
 .help-body strong{ color: var(--text); }
 .help-search{ margin-bottom:16px; }
+
+
+/* =========================================================
+   v2.0.0 additions
+   ========================================================= */
+.visually-hidden{ position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.skip-link{ position:absolute; left:-999px; top:8px; z-index:300; background:var(--amber); color:#1A1200; padding:8px 12px; border-radius:8px; font-weight:600; }
+.skip-link:focus{ left:8px; }
+:focus-visible{ outline:2px solid var(--amber); outline-offset:2px; }
+button:focus:not(:focus-visible){ outline:none; }
+
+/* Welcome page: the bottom bar belongs to the app, not the welcome page (v1 showed it there, and it did nothing). */
+body.on-landing .bottom-nav{ display:none !important; }
+
+/* Project card "more" menu */
+.proj-menu{ display:flex; flex-wrap:wrap; gap:6px; padding:8px; border:1px solid var(--border-soft); border-radius:10px; background:var(--bg-raised); }
+.proj-menu[hidden]{ display:none; }
+.status-dot.sample::before{ background: var(--text-faint); }
+
+/* Podcast host cards */
+.pod-speakers{ grid-template-columns: 1fr 1fr; }
+.speaker-card select{ margin-top:6px; width:100%; }
+.speaker-card label{ font-size:11px; color:var(--text-faint); display:block; margin-top:6px; }
+.speaker-card:nth-child(3){ border-left-color: var(--green); }
+.speaker-card:nth-child(4){ border-left-color: var(--red); }
+
+/* Audiobook: chapter being read */
+.chapter-row.reading{ background: var(--teal-wash); border-radius:8px; }
+.chapter-row.reading .chapter-title::after{ content:"  ● reading"; color:var(--teal); font-size:11px; font-weight:500; }
+
+/* Shared speech bar */
+.speech-bar{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:16px; z-index:150;
+  width:min(640px, calc(100% - 24px)); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+  background: var(--bg-raised); border:1px solid var(--teal-dim); border-radius:14px; box-shadow: var(--shadow); padding:10px 12px;
+}
+.speech-bar[hidden]{ display:none; }
+.speech-bar-text{ display:flex; flex-direction:column; min-width:0; flex:1; font-size:12.5px; }
+.speech-bar-text strong{ font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.speech-bar-text span{ color: var(--text-faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.speech-bar-btns{ display:flex; gap:6px; }
+
+/* Audio editor */
+.timeline-track{ cursor:pointer; touch-action: manipulation; }
+.timeline-clip.full{ left:0; width:100%; border-radius:6px; justify-content:space-between; }
+.timeline-sel{ position:absolute; top:0; bottom:0; background: rgba(255,176,32,.18); border-left:2px solid var(--amber); border-right:2px solid var(--amber); pointer-events:none; }
+.timeline-sel[hidden]{ display:none; }
+.edit-time{ font-family: var(--font-mono); font-size:11.5px; color:var(--text-faint); margin-top:8px; text-align:right; }
+.sel-box{ border:1px dashed var(--border); border-radius: var(--radius-md); padding:12px 12px 4px; margin-bottom:6px; }
+.toolbar-sep{ width:1px; background:var(--border); align-self:stretch; }
+.btn.busy{ opacity:.7; pointer-events:none; }
+.field input[type=range], .sel-box input[type=range]{ width:100%; }
+.grid > *{ min-width:0; }
+.project-actions{ flex-wrap:wrap; }
