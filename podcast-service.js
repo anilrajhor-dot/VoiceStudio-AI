@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — services/podcast-service.js
+   VoiceStudio AI — podcast-service.js  (v2.0.0)
    Outline → script → audio, for a 1–4 speaker episode.
    ========================================================= */
 
@@ -43,10 +43,8 @@ HOST 2: That's a great point. [DEMO MODE script — connect a language provider 
     return VSApiClient.run({
       path: '/podcast/audio',
       payload: opts,
-      simulate: async () => {
-        const blob = await VSAudio.synthesizePlaceholderTone(durationSec, { freq: 150, variant: 0 });
-        return { audioUrl: URL.createObjectURL(blob), blob, durationSec };
-      },
+      // v2.0.0: DEMO MODE saves the script as a spoken episode (device voices per host) instead of a beep.
+      simulate: async () => ({ spoken: true, durationSec: VSSpeech.estimateSeconds(opts.script) || durationSec }),
       minDelay: 1000, maxDelay: 1800
     });
   }

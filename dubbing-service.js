@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — services/dubbing-service.js
+   VoiceStudio AI — dubbing-service.js  (v2.0.0)
    The dubbing pipeline: transcribe → translate → generate
    voice → synchronise → finalise. Each stage is its own
    function so a real backend can swap in independently
@@ -14,7 +14,8 @@ const VSDubbingService = (() => {
       path: '/transcribe',
       payload: { fileName, language },
       simulate: async () => ({
-        text: `[DEMO MODE transcript placeholder for "${fileName || 'uploaded file'}". Connect a transcription provider in Settings → API Configuration to see real text here.]`,
+        text: '',
+        note: `DEMO MODE cannot listen to "${fileName || 'the file'}" — type or paste what is said in the Original box, or connect a transcription provider in Settings → API Configuration.`,
         detectedLanguage: language && language !== 'Auto-detect' ? language : 'English'
       }),
       minDelay: 600, maxDelay: 1100
@@ -26,7 +27,8 @@ const VSDubbingService = (() => {
       path: '/translate',
       payload: { text, targetLanguage },
       simulate: async () => ({
-        translatedText: `[DEMO MODE — translated into ${targetLanguage}. Connect a translation provider to generate a real translated script.]`
+        translatedText: '',
+        note: `DEMO MODE cannot translate into ${targetLanguage} — type or paste the translated script yourself, or connect a translation provider.`
       }),
       minDelay: 500, maxDelay: 900
     });
@@ -37,10 +39,8 @@ const VSDubbingService = (() => {
     return VSApiClient.run({
       path: '/dubbing',
       payload: { translatedText, targetVoiceId, targetLanguage },
-      simulate: async () => {
-        const blob = await VSAudio.synthesizePlaceholderTone(durationSec, { freq: 180, variant: 3 });
-        return { audioUrl: URL.createObjectURL(blob), blob, durationSec };
-      },
+      // v2.0.0: DEMO MODE reads the translated script aloud with the device voice instead of a beep.
+      simulate: async () => ({ spoken: true, durationSec: VSSpeech.estimateSeconds(translatedText) || durationSec }),
       minDelay: 900, maxDelay: 1600
     });
   }
