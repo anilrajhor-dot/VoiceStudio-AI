@@ -1,5 +1,11 @@
 # VoiceStudio AI — Changelog
 
+## 2.4.0 — 29 December 2026
+
+### Fixed
+- **"Save as audio file" stopped with "Aborted()"** on a long book. The voice engine is now restarted automatically and carries on from the same sentence; a sentence that still fails is read in two halves. It also uses less memory.
+- **Audiobook page wider than the iPhone screen**: cards and buttons now stay inside it, and chapter buttons sit below the chapter title.
+
 ## 2.3.0 — 29 December 2026
 
 ### Added

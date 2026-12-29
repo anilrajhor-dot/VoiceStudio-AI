@@ -578,3 +578,13 @@ body.on-landing .bottom-nav{ display:none !important; }
 .ov-progress-row{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px; font-size:12.5px; color:var(--text-dim); }
 .chapter-row .ab-ov-ch-btn{ white-space:nowrap; }
 .chapter-meta .ov-done{ color:var(--green); }
+
+/* ---- v2.4.0: nothing may push a phone screen wider than itself (seen on iPhone) ---- */
+.workspace{ grid-template-columns: minmax(0,1.35fr) minmax(0,.9fr); }
+.workspace > *, .field, .chapter-row > div:first-child{ min-width:0; }
+select, input, textarea{ max-width:100%; }
+.chapter-title, .chapter-meta{ overflow-wrap:anywhere; }
+@media (max-width: 980px){ .workspace{ grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 640px){
+  .chapter-row{ flex-direction:column; align-items:stretch; }
+}

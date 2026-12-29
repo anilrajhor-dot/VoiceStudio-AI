@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — offline-voice-worker.js  (v2.3.0)
+   VoiceStudio AI — offline-voice-worker.js  (v2.4.0)
    Runs the on-device voice away from the screen, so the app
    stays responsive while a book is being turned into audio.
 
@@ -18,6 +18,7 @@
 let session = null;
 let config = null;
 let phonemizer = null;
+let makePhonemizer = null;
 let printed = [];
 
 function post(msg, transfer){ self.postMessage(msg, transfer || []); }
@@ -37,10 +38,22 @@ function indianSounds(list){
 }
 
 /** Text → list of speech-sound ids the voice model understands. */
-function phonemeIds(text){
+function runPhonemizer(text){
   printed = [];
   phonemizer.callMain(['-l', (config.espeak && config.espeak.voice) || 'en-us',
     '--input', JSON.stringify([{ text }]), '--espeak_data', '/espeak-ng-data']);
+}
+
+async function phonemeIds(text){
+  // v2.4.0: if the text-to-sounds engine stops (it cannot be used again), start a fresh one and repeat.
+  try {
+    if (!phonemizer) phonemizer = await makePhonemizer();
+    runPhonemizer(text);
+  } catch (e){
+    phonemizer = await makePhonemizer();
+    try { runPhonemizer(text); }
+    catch (e2){ phonemizer = null; throw new Error('text to sounds: ' + ((e2 && e2.message) || e2)); }
+  }
   const ids = [];
   const map = config.phoneme_id_map;
   printed.forEach(line => {
@@ -59,7 +72,7 @@ function phonemeIds(text){
 }
 
 async function synth(text, speed, speakerId){
-  const ids = phonemeIds(text);
+  const ids = await phonemeIds(text);
   if (!ids.length) return new Float32Array(0);
   const inf = config.inference || {};
   const feeds = {
@@ -90,19 +103,21 @@ self.onmessage = async (e) => {
       ort.env.wasm.wasmPaths = { 'ort-wasm-simd.wasm': m.ortWasm, 'ort-wasm.wasm': m.ortWasm };
       importScripts(m.phonScript);
       const data = m.phonData;
-      phonemizer = await createPiperPhonemize({
+      makePhonemizer = () => createPiperPhonemize({
         print: (line) => printed.push(line),
         printErr: () => {},
         wasmBinary: m.phonWasm,
         getPreloadedPackage: () => data,
         locateFile: (u) => u
       });
+      phonemizer = await makePhonemizer();
       post({ id: m.id, ok: true });
     } else if (m.type === 'load'){
       config = m.config;
       session = null;
       session = await ort.InferenceSession.create(new Uint8Array(m.model), {
-        executionProviders: ['wasm'], graphOptimizationLevel: 'all'
+        executionProviders: ['wasm'], graphOptimizationLevel: 'all',
+        enableCpuMemArena: false, enableMemPattern: false // v2.4.0: less memory on phones
       });
       post({ id: m.id, ok: true, sampleRate: (config.audio && config.audio.sample_rate) || 22050 });
     } else if (m.type === 'synth'){
