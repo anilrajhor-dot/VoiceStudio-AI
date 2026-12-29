@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — service-worker.js  (v2.2.1)
+   VoiceStudio AI — service-worker.js  (v2.3.0)
    Makes the app open offline and installable.
 
    v2.0.0 changes:
@@ -15,7 +15,7 @@
    Bump VERSION whenever any shipped file changes.
    ========================================================= */
 
-const VERSION = '2.2.1';
+const VERSION = '2.3.0';
 const CACHE_NAME = 'voicestudio-ai-v' + VERSION;
 const RUNTIME = 'voicestudio-ai-runtime';
 const Q = '?v=' + VERSION;

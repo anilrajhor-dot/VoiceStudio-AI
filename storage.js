@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — storage.js  (v2.2.1)
+   VoiceStudio AI — storage.js  (v2.3.0)
    Local persistence layer. Uses localStorage for structured
    records (projects, voices, settings) and IndexedDB for
    larger binary blobs (recorded/generated audio), so the app

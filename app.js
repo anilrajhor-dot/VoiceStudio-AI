@@ -982,7 +982,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (have && engine){
         ovStatus.innerHTML = '<span class="ov-ok">✓ This voice is on your device and works offline.</span> <button class="btn btn-ghost" id="ab-ov-remove">Remove voice</button>';
         $('ab-ov-remove').addEventListener('click', async () => {
-          if (!confirm(`Remove the ${v.label} voice from this device? You can download it again later.`)) return;
+          if (!confirm(`Remove the ${v.label} voice from this device?${v.indian || v.lang === 'Hindi' ? ' The Hindi and Indian English voices of this name share one download.' : ''} You can download it again later.`)) return;
           await VSOfflineVoice.remove(id); VSUi.toast('Voice removed from this device.', 'success'); showOvStatus();
         });
       } else {

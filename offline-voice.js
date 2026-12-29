@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — offline-voice.js  (v2.2.1)
+   VoiceStudio AI — offline-voice.js  (v2.3.0)
    On-device voices that SAVE speech as audio files.
 
    Device voices (speech.js) can only speak aloud; browsers do
@@ -31,10 +31,15 @@ const VSOfflineVoice = (() => {
   const PHON = ['https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/', 'https://unpkg.com/@diffusionstudio/piper-wasm@1.0.0/build/'];
   const LAME = ['https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js', 'https://unpkg.com/lamejs@1.2.1/lame.min.js'];
   const ENGINE_MB = 30;
-  const WORKER_URL = 'offline-voice-worker.js?v=2.2.1';
+  const WORKER_URL = 'offline-voice-worker.js?v=2.3.0';
 
   /* Voices per app language. "mirror: false" = only on the official Piper repository. */
   const VOICES = [
+    // v2.3.0: Indian English. Piper has no en_IN voice, so a Hindi (Indian) speaker's model reads
+    // English sounds. "model" = the file it shares with the Hindi voice, so it downloads only once.
+    { id:'en_IN-priyamvada', model:'hi_IN-priyamvada-medium', lang:'English', label:'Female · Indian English (Priyamvada)', gender:'female', mb:63, mirror:false, indian:true },
+    { id:'en_IN-pratham',    model:'hi_IN-pratham-medium',    lang:'English', label:'Male · Indian English (Pratham)',     gender:'male',   mb:63, mirror:false, indian:true },
+    { id:'en_IN-rohan',      model:'hi_IN-rohan-medium',      lang:'English', label:'Male · Indian English (Rohan)',       gender:'male',   mb:63, mirror:false, indian:true },
     { id:'en_US-hfc_female-medium',  lang:'English',    label:'Female · American',  gender:'female', mb:63 },
     { id:'en_US-hfc_male-medium',    lang:'English',    label:'Male · American',    gender:'male',   mb:63 },
     { id:'en_GB-jenny_dioco-medium', lang:'English',    label:'Female · British',   gender:'female', mb:63 },
@@ -64,7 +69,7 @@ const VSOfflineVoice = (() => {
   function voice(id){ return VOICES.find(v => v.id === id) || null; }
   function voicesFor(language){ return VOICES.filter(v => v.lang === language); }
   function sourcesFor(v, suffix){
-    const p = pathFor(v.id) + (suffix || '');
+    const p = pathFor(v.model || v.id) + (suffix || '');
     return (v.mirror === false ? HF.slice(0, 1) : HF).map(b => b + p);
   }
 
@@ -274,6 +279,8 @@ const VSOfflineVoice = (() => {
     if (first) keepDownloads();
     const cfgBuf = await fetchFile(configKey(v), sourcesFor(v, '.json'), { signal: opts.signal, type: 'application/json' });
     const config = JSON.parse(new TextDecoder().decode(cfgBuf));
+    // Indian English: British English spelling-to-sound rules, then Indian sounds (see the worker).
+    if (v.indian){ config.espeak = { voice: 'en-gb-x-rp' }; config.indianEnglish = true; }
     const model = await fetchFile(modelKey(v), sourcesFor(v), { signal: opts.signal, onProgress: (l, t) => p('voice', t ? l / t : l / (v.mb * 1e6)) });
     p('loading', 1);
     const r = await call('load', { config, model }, [model]);

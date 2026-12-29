@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — offline-voice-worker.js  (v2.2.1)
+   VoiceStudio AI — offline-voice-worker.js  (v2.3.0)
    Runs the on-device voice away from the screen, so the app
    stays responsive while a book is being turned into audio.
 
@@ -22,6 +22,20 @@ let printed = [];
 
 function post(msg, transfer){ self.postMessage(msg, transfer || []); }
 
+/* Indian English (v2.3.0): swap British sounds for the ones an Indian speaker uses. */
+const INDIAN = { 't':['ʈ'], 'd':['ɖ'], 'w':['ʋ'], 'v':['ʋ'], 'θ':['t','̪','ʰ'], 'ð':['d','̪'], 'ɹ':['r'], 'ɒ':['ɔ'] };
+function indianSounds(list){
+  const out = [];
+  for (let i = 0; i < list.length; i++){
+    const p = list[i], n = list[i + 1];
+    if (p === 'e' && n === 'ɪ'){ out.push('e', 'ː'); i++; }                    // "day"
+    else if ((p === 'ə' || p === 'o') && n === 'ʊ'){ out.push('o', 'ː'); i++; } // "go"
+    else if ((p === 't' && n === 'ʃ') || (p === 'd' && n === 'ʒ')){ out.push(p, n); i++; } // "ch", "j" stay
+    else out.push(...(INDIAN[p] || [p]));
+  }
+  return out;
+}
+
 /** Text → list of speech-sound ids the voice model understands. */
 function phonemeIds(text){
   printed = [];
@@ -34,7 +48,7 @@ function phonemeIds(text){
     if (map && res.phonemes && map['^'] && map['$']){
       const pad = map['_'] || [];
       const part = [].concat(map['^'], pad);
-      res.phonemes.forEach(p => { if (map[p]) part.push(...map[p], ...pad); });
+      (config.indianEnglish ? indianSounds(res.phonemes) : res.phonemes).forEach(p => { if (map[p]) part.push(...map[p], ...pad); });
       part.push(...map['$']);
       if (part.length > 3) ids.push(...part);
     } else if (res.phoneme_ids && res.phoneme_ids.length > 2){

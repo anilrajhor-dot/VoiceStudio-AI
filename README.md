@@ -1,4 +1,4 @@
-# VoiceStudio AI — version 2.2.1
+# VoiceStudio AI — version 2.3.0
 
 **Create Voices • Podcasts • Audiobooks • Dubbing • Music**
 
@@ -46,7 +46,7 @@ When you change any file later, raise the version number in `service-worker.js` 
 - **Audio Editor**: import or record; selection with Cut, Keep, Play selection; Split at playhead (saves two projects); Merge another file; Trim silence; Fade in/out; Normalize; basic noise reduction; background music mixing; Undo/Redo (20 steps); WAV export at 44.1 / 48 / 96 kHz.
 - **Music Studio**: a real instrumental backing track composed on the device from genre, mood, tempo and duration (10–180 s), with New Variation and WAV download. Rule-based, not AI, no vocals.
 - **Audiobook Studio**: reads TXT, text-based PDF (pdf.js, downloaded once), Word .docx and ePub; smart chapter detection; continuous reading with Resume; the manuscript is kept on the device while working.
-- **💾 Save as audio file** (new in 2.2.0): saves the whole book as one MP3/WAV file, or each chapter as its own numbered file, with natural on-device voices (English and Hindi, female and male, plus 9 more languages). Each voice is a one-time download of about 63 MB, plus about 30 MB once for the voice engine; then it works offline.
+- **💾 Save as audio file** (new in 2.2.0): saves the whole book as one MP3/WAV file, or each chapter as its own numbered file, with natural on-device voices (Indian English and Hindi, female and male, also American and British English, plus 9 more languages). Each voice is a one-time download of about 63 MB, plus about 30 MB once for the voice engine; then it works offline.
 - **Voice Cloning (demo)**: records or uploads a consented sample and keeps it as the voice profile's preview.
 - **Backup & Restore** of everything as one .json file.
 - Installable app, offline use, light/dark theme.

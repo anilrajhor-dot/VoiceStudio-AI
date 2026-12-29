@@ -1,5 +1,10 @@
 # VoiceStudio AI — Changelog
 
+## 2.3.0 — 29 December 2026
+
+### Added
+- **Audiobook → Save as audio file: Indian English voices**, female (Priyamvada) and male (Pratham, Rohan). The open-source voice library has no Indian English voice, so these are its Hindi (Indian) voices reading English with Indian sounds. Listen to a short sample before saving a whole book. A voice already downloaded for Hindi is not downloaded again.
+
 ## 2.2.1 — 29 December 2026
 
 ### Fixed
