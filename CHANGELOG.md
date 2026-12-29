@@ -1,5 +1,28 @@
 # VoiceStudio AI — Changelog
 
+## 2.2.0 — 29 December 2026
+
+### Added
+- **Audiobook Studio → 💾 Save as audio file.** Makes real MP3 or WAV files with a natural voice that runs inside the app on the phone or computer — no AI account, no server, no cost.
+  - **Save whole book (one file):** every chapter in order, in one file.
+  - **Save each chapter (separate files):** one file per chapter, numbered 01, 02, 03 … so they stay in order in any player.
+  - **💾 Audio file** on each chapter saves just that chapter.
+  - Voices: English (female and male, American and British), Hindi (female Priyamvada, male Pratham and Rohan), and one or two voices each for Nepali, French, German, Spanish, Italian, Portuguese, Russian, Arabic and Chinese.
+  - Each voice is a one-time download (about 63 MB) plus a one-time voice engine (about 30 MB, shared by all voices). After that it works offline.
+  - MP3 is about 22 MB per hour of audio; WAV is about 160 MB per hour.
+  - Progress bar with time left, and Cancel. Finished chapters are kept, so saving again carries on where it stopped. The screen is kept awake while saving (where the phone allows it).
+  - Option to keep the audio in My Projects as well.
+- **Settings → Backup & Restore → On-device voices:** shows how much space the downloaded voices use, with "Remove all downloaded voices".
+- Help updated for the new feature.
+
+### New files
+- `offline-voice.js` — voice downloads, MP3/WAV files, joining chapters into one book.
+- `offline-voice-worker.js` — runs the voice in the background so the screen stays responsive.
+
+### Notes
+- The voices are the open-source Piper voices (huggingface.co/rhasspy/piper-voices). The engine uses ONNX Runtime Web (MIT), piper-phonemize / espeak-ng (GPL-3) and lamejs (LGPL-3), loaded from public CDNs the first time.
+- Downloaded voices are kept in the app's own on-device database, not in the backup file.
+
 ## 2.1.0 — 29 December 2026
 
 ### Fixed

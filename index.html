@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=2.1.0">
-<link rel="stylesheet" href="responsive.css?v=2.1.0">
+<link rel="stylesheet" href="style.css?v=2.2.0">
+<link rel="stylesheet" href="responsive.css?v=2.2.0">
 </head>
 <body class="on-landing">
 <a class="skip-link" href="#view-root">Skip to content</a>
@@ -55,14 +55,14 @@
     <div class="feature-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15V9a1 1 0 0 1 1-1h3l5-4v16l-5-4H5a1 1 0 0 1-1-1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg><h3>Text to Speech</h3><p>Turn a script into natural speech across dozens of languages and voices.</p></div>
     <div class="feature-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6-5v18l-6-5H2V8h3z"/><path d="M15 9l6 6M21 9l-6 6"/></svg><h3>AI Dubbing</h3><p>Transcribe, translate and re-voice your content into another language.</p></div>
     <div class="feature-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 8v8l7-4-7-4z"/></svg><h3>Podcasts</h3><p>Draft an outline, script a conversation, and generate a two-host episode.</p></div>
-    <div class="feature-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M6.5 17H20v3H6.5a2.5 2.5 0 0 1 0-3z"/></svg><h3>Audiobooks</h3><p>Paste or upload a manuscript and narrate it chapter by chapter.</p></div>
+    <div class="feature-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M6.5 17H20v3H6.5a2.5 2.5 0 0 1 0-3z"/></svg><h3>Audiobooks</h3><p>Paste or upload a manuscript, narrate it chapter by chapter, and save it as MP3 audio files.</p></div>
     <div class="feature-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><h3>AI Music</h3><p>Describe a mood and genre — get lyrics, structure and a generated track.</p></div>
     <div class="feature-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z"/><path d="M5 4c2 2 2 6-1 8M19 4c-2 2-2 6 1 8"/></svg><h3>Character Voices</h3><p>Describe a fictional voice and bring an original character to life.</p></div>
     <div class="feature-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="2" height="4"/><rect x="7" y="6" width="2" height="12"/><rect x="11" y="3" width="2" height="18"/><rect x="15" y="8" width="2" height="8"/><rect x="19" y="11" width="2" height="3"/></svg><h3>Audio Editor</h3><p>Trim, split, fade and mix your recordings directly in the browser.</p></div>
   </div>
 
   <p style="margin-top:44px;font-size:11.5px;color:var(--text-faint);max-width:480px;">Free to use with no sign-up: Listen, the Audio Editor and the offline music composer work on your device. AI voices, cloning and dubbing need an AI provider connected in Settings → API Configuration. No API keys are ever stored in this page's code.</p>
-  <p style="margin-top:10px;font-size:11.5px;color:var(--text-faint);">App developed by Anil Sharma, Former General Manager, Central Bank of India. · Version 2.1.0</p>
+  <p style="margin-top:10px;font-size:11.5px;color:var(--text-faint);">App developed by Anil Sharma, Former General Manager, Central Bank of India. · Version 2.2.0</p>
 </section>
 
 <!-- =========================================================
@@ -517,6 +517,27 @@
           <div id="ab-chapter-list"><div class="empty-state">Split your manuscript to see chapters here.</div></div>
           <button class="btn btn-block" id="ab-combine-btn" style="margin-top:14px;" disabled>Save Audiobook to My Projects</button>
         </div>
+
+        <div class="card ov-card" id="ab-ov-card">
+          <h3 style="font-size:14px;margin:0 0 4px;">💾 Save as audio file <span class="badge badge-free">No account needed</span></h3>
+          <p class="field-hint" style="margin:0 0 12px;">Makes real MP3 or WAV files of the whole book or of each chapter, with a natural voice that runs on this device. Each voice is a one-time download, then it works offline.</p>
+          <div class="field-row">
+            <div class="field"><label for="ab-ov-voice">Voice for audio files</label><select id="ab-ov-voice"></select></div>
+            <div class="field"><label for="ab-ov-format">File type</label>
+              <select id="ab-ov-format"><option value="mp3">MP3 · about 22 MB per hour</option><option value="wav">WAV · best quality, 160 MB per hour</option></select></div>
+          </div>
+          <div class="ov-status" id="ab-ov-status" aria-live="polite"></div>
+          <div class="checkbox-row" style="margin:10px 0 12px;"><input type="checkbox" id="ab-ov-keep" checked><label for="ab-ov-keep" style="font-weight:400;font-size:13px;">Also keep the audio in My Projects</label></div>
+          <div class="ov-actions">
+            <button class="btn btn-primary" id="ab-ov-book-btn">Save whole book (one file)</button>
+            <button class="btn btn-teal" id="ab-ov-chapters-btn">Save each chapter (separate files)</button>
+          </div>
+          <div class="ov-progress" id="ab-ov-progress" hidden>
+            <div class="ov-bar"><div class="ov-bar-fill" id="ab-ov-bar"></div></div>
+            <div class="ov-progress-row"><span id="ab-ov-progress-text">Starting…</span><button class="btn btn-sm btn-danger" id="ab-ov-cancel-btn">Cancel</button></div>
+            <p class="field-hint" style="margin-top:6px;">Keep this screen open until it finishes. Chapters already finished stay ready if you cancel.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -801,6 +822,12 @@
         <p class="field-hint" id="set-data-status" role="status"></p>
         <p class="field-hint">Restoring only adds items that are missing on this device — it never deletes or overwrites anything.</p>
         <p class="field-hint" id="set-data-usage"></p>
+        <h3 style="font-size:14px;margin-top:18px;">On-device voices</h3>
+        <p style="font-size:13px;">Voices downloaded for <strong>Save as audio file</strong> (Audiobook Studio) are kept on this device so they work offline. They are not part of the backup file.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <span class="field-hint" id="set-ov-usage" style="margin:0;">Checking…</span>
+          <button class="btn btn-sm btn-danger" id="set-ov-clear">Remove all downloaded voices</button>
+        </div>
       </div>
 
       <div id="settings-privacy" class="card" style="display:none;">
@@ -812,7 +839,7 @@
 
       <div id="settings-about" class="card" style="display:none;">
         <h3 style="font-size:14px;">About VoiceStudio AI</h3>
-        <p style="font-size:13px;">Version <strong id="about-version">2.1.0</strong> · A provider-agnostic AI audio creation workspace — text to speech, voice cloning, dubbing, podcasts, audiobooks, music and a browser audio editor, all from one interface.</p>
+        <p style="font-size:13px;">Version <strong id="about-version">2.2.0</strong> · A provider-agnostic AI audio creation workspace — text to speech, voice cloning, dubbing, podcasts, audiobooks, music and a browser audio editor, all from one interface.</p>
         <p style="font-size:13px;color:var(--text-dim);">App developed by <strong>Anil Sharma</strong>, Former General Manager, Central Bank of India.</p>
         <button class="btn btn-sm" id="about-show-landing">Show the welcome page</button>
       </div>
@@ -838,8 +865,8 @@
         <details class="help-item" open>
           <summary>What works free, and what needs an AI provider?</summary>
           <div class="help-body">
-            <p><strong>Free on your device, no sign-up, works offline:</strong> every <strong>🔊 Listen</strong> button (your phone's own voices, 24 languages if installed), the Audio Editor (cut, keep, split, merge, fades, normalize, basic noise reduction, background music, WAV export), the offline music composer, reading PDF / Word / ePub files, and backup &amp; restore.</p>
-            <p><strong>Needs an AI provider (Settings → API Configuration):</strong> downloadable AI voices (MP3/WAV), real voice cloning, automatic transcription and translation for dubbing, AI-written scripts and lyrics, and AI-composed songs with vocals.</p>
+            <p><strong>Free on your device, no sign-up, works offline:</strong> every <strong>🔊 Listen</strong> button (your phone's own voices, 24 languages if installed), <strong>💾 Save as audio file</strong> in Audiobook Studio (natural on-device voices in English, Hindi and 9 more languages, after a one-time download), the Audio Editor (cut, keep, split, merge, fades, normalize, basic noise reduction, background music, WAV export), the offline music composer, reading PDF / Word / ePub files, and backup &amp; restore.</p>
+            <p><strong>Needs an AI provider (Settings → API Configuration):</strong> AI voices in every language and studio, real voice cloning, automatic transcription and translation for dubbing, AI-written scripts and lyrics, and AI-composed songs with vocals.</p>
             <p>Until a provider is connected the app is in <span class="badge badge-demo">DEMO MODE</span>: "Generate" buttons give you a result that plays with your device voice (marked "Device voice"), never a fake file.</p>
           </div>
         </details>
@@ -900,6 +927,7 @@
               <li>Tap <strong>Split into Chapters</strong>. Headings like "Chapter 1", "Chapter One", "CHAPTER IV", "Part 2" or "अध्याय 3" are found automatically; Word headings and ePub sections are used when available; text before the first chapter is kept as "Introduction".</li>
               <li>Tap <strong>🔊 Listen</strong> on any chapter. With "Keep reading into the next chapter" ticked it carries on through the book, and <strong>▶ Resume</strong> continues where you stopped.</li>
               <li><strong>Save Audiobook to My Projects</strong> keeps the whole book so you can play it later.</li>
+              <li><strong>💾 Save as audio file</strong> makes real MP3 or WAV files: <strong>Save whole book</strong> gives one file with every chapter in order; <strong>Save each chapter</strong> gives one file per chapter (numbered 01, 02 …); the <strong>💾 Audio file</strong> button on a chapter saves just that chapter. The first time, the voice downloads once (about 63 MB, plus about 30 MB for the voice engine), then it works without internet. Keep the screen open while it works — a long book can take a while on a phone. If you cancel, finished chapters are kept and saving again carries on from there.</li>
               <li><strong>🗑 Clear Book</strong> empties the workspace for a new book.</li>
             </ol>
             <p><strong>Scanned/photo PDFs</strong> contain pictures of text, not text, so they can't be read. Older .doc files should be saved as .docx or PDF first.</p>
@@ -1014,23 +1042,24 @@
 <div id="toast-root" aria-live="polite"></div>
 
 <!-- ?v= numbers make phones fetch the new files after an update instead of an old cached copy. -->
-<script src="storage.js?v=2.1.0"></script>
-<script src="audio.js?v=2.1.0"></script>
-<script src="speech.js?v=2.1.0"></script>
-<script src="docreader.js?v=2.1.0"></script>
-<script src="music-engine.js?v=2.1.0"></script>
-<script src="recorder.js?v=2.1.0"></script>
-<script src="settings.js?v=2.1.0"></script>
-<script src="api-client.js?v=2.1.0"></script>
-<script src="tts-service.js?v=2.1.0"></script>
-<script src="voice-service.js?v=2.1.0"></script>
-<script src="dubbing-service.js?v=2.1.0"></script>
-<script src="podcast-service.js?v=2.1.0"></script>
-<script src="audiobook-service.js?v=2.1.0"></script>
-<script src="music-service.js?v=2.1.0"></script>
-<script src="projects.js?v=2.1.0"></script>
-<script src="backup.js?v=2.1.0"></script>
-<script src="ui.js?v=2.1.0"></script>
-<script src="app.js?v=2.1.0"></script>
+<script src="storage.js?v=2.2.0"></script>
+<script src="audio.js?v=2.2.0"></script>
+<script src="speech.js?v=2.2.0"></script>
+<script src="docreader.js?v=2.2.0"></script>
+<script src="music-engine.js?v=2.2.0"></script>
+<script src="recorder.js?v=2.2.0"></script>
+<script src="settings.js?v=2.2.0"></script>
+<script src="api-client.js?v=2.2.0"></script>
+<script src="tts-service.js?v=2.2.0"></script>
+<script src="voice-service.js?v=2.2.0"></script>
+<script src="dubbing-service.js?v=2.2.0"></script>
+<script src="podcast-service.js?v=2.2.0"></script>
+<script src="audiobook-service.js?v=2.2.0"></script>
+<script src="offline-voice.js?v=2.2.0"></script>
+<script src="music-service.js?v=2.2.0"></script>
+<script src="projects.js?v=2.2.0"></script>
+<script src="backup.js?v=2.2.0"></script>
+<script src="ui.js?v=2.2.0"></script>
+<script src="app.js?v=2.2.0"></script>
 </body>
 </html>

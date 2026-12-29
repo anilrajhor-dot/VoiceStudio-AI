@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — service-worker.js  (v2.1.0)
+   VoiceStudio AI — service-worker.js  (v2.2.0)
    Makes the app open offline and installable.
 
    v2.0.0 changes:
@@ -15,7 +15,7 @@
    Bump VERSION whenever any shipped file changes.
    ========================================================= */
 
-const VERSION = '2.1.0';
+const VERSION = '2.2.0';
 const CACHE_NAME = 'voicestudio-ai-v' + VERSION;
 const RUNTIME = 'voicestudio-ai-runtime';
 const Q = '?v=' + VERSION;
@@ -42,6 +42,8 @@ const APP_SHELL = [
   './dubbing-service.js' + Q,
   './podcast-service.js' + Q,
   './audiobook-service.js' + Q,
+  './offline-voice.js' + Q,
+  './offline-voice-worker.js' + Q,
   './music-service.js' + Q,
   './projects.js' + Q,
   './backup.js' + Q,
@@ -95,6 +97,9 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
+
+  // Voice engine files are kept by offline-voice.js itself — don't store them twice.
+  if (/onnxruntime-web|piper-wasm|lamejs/.test(url.pathname)) return;
 
   // PDF reader library and fonts: keep a copy after the first download.
   if (RUNTIME_HOSTS.includes(url.hostname)){

@@ -561,3 +561,20 @@ body.on-landing .bottom-nav{ display:none !important; }
 .field input[type=range], .sel-box input[type=range]{ width:100%; }
 .grid > *{ min-width:0; }
 .project-actions{ flex-wrap:wrap; }
+
+/* ---- v2.2.0: Save as audio file (on-device voice) ---- */
+.badge-free{ background: var(--teal-wash); color: var(--teal); border:1px solid rgba(69,217,199,.25); font-family: var(--font-body); vertical-align:middle; margin-left:6px; }
+.ov-card .field-row{ margin-bottom:0; }
+.ov-status{ font-size:12.5px; color:var(--text-dim); line-height:1.5; min-height:22px; }
+.ov-status .btn{ margin-left:6px; }
+.ov-status .ov-ok{ color:var(--green); }
+.ov-status .ov-warn{ color:var(--amber); }
+.ov-status .btn{ padding:3px 10px; font-size:12px; }
+.ov-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+.ov-actions .btn{ flex:1 1 200px; }
+.ov-progress{ margin-top:14px; }
+.ov-bar{ height:8px; border-radius:6px; background:var(--surface-hi); overflow:hidden; border:1px solid var(--border-soft); }
+.ov-bar-fill{ height:100%; width:0; background:linear-gradient(90deg, var(--teal), var(--amber)); transition:width .3s ease; }
+.ov-progress-row{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:8px; font-size:12.5px; color:var(--text-dim); }
+.chapter-row .ab-ov-ch-btn{ white-space:nowrap; }
+.chapter-meta .ov-done{ color:var(--green); }

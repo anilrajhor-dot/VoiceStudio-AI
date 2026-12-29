@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — app.js  (v2.1.0)
+   VoiceStudio AI — app.js  (v2.2.0)
    Boots the app and wires every module's interactive behaviour.
    Each module section below is self-contained: it reads its own
    view's form fields, calls the matching service, and renders
@@ -894,7 +894,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!chapters.length){ listRoot.innerHTML = `<div class="empty-state">Split your manuscript to see chapters here.</div>`; combineBtn.disabled = true; resumeBtn.hidden = true; return; }
       listRoot.innerHTML = chapters.map((c,i) => {
         const words = c.body.split(/\s+/).filter(Boolean).length;
-        const state = c.audioUrl ? '· ' + VSAudio.fmtTime(c.durationSec || 0) + ' audio generated' : (c.spoken ? '· ready (device voice)' : '');
+        const state = c.offline ? '· <span class="ov-done">✓ ' + VSAudio.fmtTime(c.durationSec || 0) + ' audio file ready</span>'
+          : (c.audioUrl ? '· ' + VSAudio.fmtTime(c.durationSec || 0) + ' audio generated' : (c.spoken ? '· ready (device voice)' : ''));
         return `
         <div class="chapter-row${i === readingIdx ? ' reading' : ''}" data-idx="${i}">
           <div>
@@ -905,6 +906,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <button class="btn btn-sm btn-teal ab-listen-btn" data-idx="${i}">🔊 Listen</button>
             ${c.audioUrl ? `<button class="btn btn-sm ab-preview-btn" data-idx="${i}">Play audio</button>` : ''}
             <button class="btn btn-sm ab-gen-btn" data-idx="${i}">${c.audioUrl || c.spoken ? 'Regenerate' : 'Generate'}</button>
+            <button class="btn btn-sm ab-ov-ch-btn" data-idx="${i}" title="Save this chapter as an audio file with the on-device voice">💾 Audio file</button>
             <button class="btn btn-sm btn-ghost ab-download-btn" data-idx="${i}">Download</button>
           </div>
         </div>`; }).join('');
@@ -914,10 +916,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }));
       listRoot.querySelectorAll('.ab-download-btn').forEach(b => b.addEventListener('click', () => {
         const c = chapters[b.dataset.idx];
-        if (c.audioUrl) downloadBlobUrl(c.audioUrl, VSUi.safeFileName(c.title) + '.' + (c.blob ? VSAudio.extForMime(c.blob.type) : 'mp3'));
+        if (c.offline && c.blob) VSUi.downloadBlob(c.blob, chapterFileName(Number(b.dataset.idx), c.blob));
+        else if (c.audioUrl) downloadBlobUrl(c.audioUrl, VSUi.safeFileName(c.title) + '.' + (c.blob ? VSAudio.extForMime(c.blob.type) : 'mp3'));
         else { VSUi.downloadBlob(new Blob([c.title + '\n\n' + c.body], { type:'text/plain;charset=utf-8' }), VSUi.safeFileName(c.title) + '.txt'); VSUi.toast('Downloaded the chapter text. Chapter audio files need an AI voice provider.', 'info', 4500); }
       }));
       listRoot.querySelectorAll('.ab-gen-btn').forEach(b => b.addEventListener('click', () => genChapter(Number(b.dataset.idx))));
+      listRoot.querySelectorAll('.ab-ov-ch-btn').forEach(b => b.addEventListener('click', () => saveAudio('chapters', [Number(b.dataset.idx)])));
       combineBtn.disabled = false;
       updateResume();
     }
@@ -933,6 +937,179 @@ document.addEventListener('DOMContentLoaded', () => {
       renderChapters();
       return true;
     }
+
+
+    /* ---- v2.2.0: Save as audio file with an on-device voice (offline-voice.js) ---- */
+    const ovSel = $('ab-ov-voice'), ovFmt = $('ab-ov-format'), ovStatus = $('ab-ov-status');
+    const ovBookBtn = $('ab-ov-book-btn'), ovChBtn = $('ab-ov-chapters-btn');
+    const ovProg = $('ab-ov-progress'), ovBar = $('ab-ov-bar'), ovText = $('ab-ov-progress-text');
+    let ovBusy = null; // AbortController while saving
+    const ovChoice = () => VSStorage.readJSON(VSStorage.keys.offlineVoice, {}) || {};
+    function bookName(){ return titleEl.value.trim() || 'Audiobook'; }
+    function chapterFileName(idx, blob){
+      const n = String(idx + 1).padStart(String(chapters.length).length < 2 ? 2 : String(chapters.length).length, '0');
+      return VSUi.safeFileName(bookName()).slice(0, 40) + '_-_' + n + '_-_' + VSUi.safeFileName(chapters[idx].title) + '.' + VSAudio.extForMime(blob.type);
+    }
+    function fillOvVoices(){
+      const list = VSOfflineVoice.voicesFor(langSel.value);
+      if (!list.length){
+        ovSel.innerHTML = `<option value="">No on-device voice for ${esc(langSel.value)} yet</option>`;
+        ovSel.disabled = true;
+      } else {
+        const saved = ovChoice()[langSel.value];
+        const wantGender = narratorStyle().gender;
+        const pick = (saved && list.some(v => v.id === saved)) ? saved : ((list.find(v => v.gender === wantGender) || list[0]).id);
+        ovSel.innerHTML = list.map(v => `<option value="${v.id}"${v.id === pick ? ' selected' : ''}>${esc(v.label)}</option>`).join('');
+        ovSel.disabled = false;
+      }
+      showOvStatus();
+    }
+    async function showOvStatus(){
+      const id = ovSel.value;
+      const can = VSOfflineVoice.supported();
+      ovBookBtn.disabled = ovChBtn.disabled = !id || !can || !!ovBusy;
+      if (!can){ ovStatus.innerHTML = '<span class="ov-warn">This browser can\u2019t make audio files on the device. Please use a recent Chrome, Edge, Safari or Firefox.</span>'; return; }
+      if (!id){
+        const langs = [...new Set(VSOfflineVoice.VOICES.map(v => v.lang))].join(', ');
+        ovStatus.innerHTML = `<span class="ov-warn">Audio files can be made in ${esc(langs)}. For ${esc(langSel.value)}, use 🔊 Listen, or connect an AI voice provider in Settings.</span>`;
+        return;
+      }
+      const v = VSOfflineVoice.voice(id);
+      const [have, engine] = await Promise.all([VSOfflineVoice.isDownloaded(id), VSOfflineVoice.engineDownloaded()]);
+      if (ovSel.value !== id) return;
+      if (have && engine){
+        ovStatus.innerHTML = '<span class="ov-ok">✓ This voice is on your device and works offline.</span> <button class="btn btn-ghost" id="ab-ov-remove">Remove voice</button>';
+        $('ab-ov-remove').addEventListener('click', async () => {
+          if (!confirm(`Remove the ${v.label} voice from this device? You can download it again later.`)) return;
+          await VSOfflineVoice.remove(id); VSUi.toast('Voice removed from this device.', 'success'); showOvStatus();
+        });
+      } else {
+        const mb = (have ? 0 : v.mb) + (engine ? 0 : VSOfflineVoice.ENGINE_MB);
+        ovStatus.innerHTML = `One-time download the first time you save: about <strong>${mb} MB</strong>${engine ? '' : ' (voice ' + v.mb + ' MB + voice engine ' + VSOfflineVoice.ENGINE_MB + ' MB, shared by all voices)'}. Wi-Fi is best.`;
+      }
+    }
+    ovSel.addEventListener('change', () => {
+      const c = ovChoice(); c[langSel.value] = ovSel.value; VSStorage.writeJSON(VSStorage.keys.offlineVoice, c);
+      showOvStatus();
+    });
+    langSel.addEventListener('change', fillOvVoices);
+    $('ab-narrator').addEventListener('change', () => { if (!ovChoice()[langSel.value]) fillOvVoices(); });
+
+    let wakeLock = null;
+    async function holdScreen(on){
+      try {
+        if (on && 'wakeLock' in navigator && !wakeLock){ wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+        if (!on && wakeLock){ await wakeLock.release(); wakeLock = null; }
+      } catch (e){ wakeLock = null; }
+    }
+    document.addEventListener('visibilitychange', () => { if (ovBusy && document.visibilityState === 'visible') holdScreen(true); });
+
+    function fmtLeft(sec){
+      if (!isFinite(sec) || sec <= 0) return '';
+      if (sec < 90) return 'less than 2 min left';
+      if (sec < 3600) return `about ${Math.round(sec / 60)} min left`;
+      return `about ${Math.floor(sec / 3600)} h ${Math.round((sec % 3600) / 60)} min left`;
+    }
+    function ovProgress(frac, text){ ovBar.style.width = Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%'; ovText.textContent = text; }
+    $('ab-ov-cancel-btn').addEventListener('click', () => { if (ovBusy) ovBusy.abort(); });
+
+    /** mode 'book' = one file for the whole book; 'chapters' = one file per chapter. */
+    async function saveAudio(mode, indices){
+      if (ovBusy){ VSUi.toast('Already saving audio — please wait or tap Cancel.', 'info'); return; }
+      if (!chapters.length){ VSUi.toast('Split your manuscript into chapters first.', 'error'); return; }
+      const voiceId = ovSel.value;
+      if (!voiceId){ VSUi.toast(`There is no on-device voice for ${langSel.value} yet.`, 'error'); return; }
+      indices = indices || chapters.map((_, i) => i);
+      const format = ovFmt.value === 'wav' ? 'wav' : 'mp3';
+      const rate = Number(speed.value) || 1;
+      const pause = Number($('ab-pause').value) || 0;
+      const key = [voiceId, format, rate, pause].join('|');
+      const v = VSOfflineVoice.voice(voiceId);
+      const todo = indices.filter(i => !(chapters[i].ov && chapters[i].ov.key === key));
+      const seconds = todo.reduce((s, i) => s + VSSpeech.estimateSeconds(chapters[i].body, rate), 0);
+      const outMB = seconds * (format === 'wav' ? 44100 : 6000) / 1e6;
+      const [have, engine, free] = await Promise.all([VSOfflineVoice.isDownloaded(voiceId), VSOfflineVoice.engineDownloaded(), VSOfflineVoice.freeSpaceMB()]);
+      const needMB = (have ? 0 : v.mb) + (engine ? 0 : VSOfflineVoice.ENGINE_MB) + outMB * (mode === 'book' ? 2 : 1);
+      if (free != null && free < needMB){ VSUi.toast(`Not enough free space: about ${Math.ceil(needMB)} MB is needed and about ${Math.floor(free)} MB is free.`, 'error', 6500); return; }
+      if (format === 'wav' && outMB > 400 && !confirm(`This WAV audio will be about ${Math.round(outMB)} MB. MP3 would be about ${Math.round(seconds * 6000 / 1e6)} MB. Continue with WAV?`)) return;
+
+      const ctrl = new AbortController();
+      ovBusy = ctrl; showOvStatus();
+      ovProg.hidden = false; ovProgress(0, 'Starting…');
+      holdScreen(true);
+      VSSpeech.stop();
+      const totalChars = indices.reduce((s, i) => s + chapters[i].title.length + chapters[i].body.length + 2, 0) || 1;
+      let before = 0, synthStart = 0, charsAtStart = 0, made = 0;
+      const keep = $('ab-ov-keep').checked;
+      const deliverChapter = (i) => {
+        const c = chapters[i];
+        VSUi.downloadBlob(c.ov.blob, chapterFileName(i, c.ov.blob));
+        if (keep && !c.ov.kept){
+          VSProjects.create({ name: `${bookName()} — ${c.title}`, type: 'Audiobook', durationSec: c.ov.durationSec, audioBlob: c.ov.blob, meta: { voice: v.label, offline: true } });
+          c.ov.kept = true;
+        }
+      };
+      try {
+        for (let n = 0; n < indices.length; n++){
+          const i = indices[n], c = chapters[i];
+          const len = c.title.length + c.body.length + 2;
+          if (c.ov && c.ov.key === key){
+            before += len;
+            if (mode === 'chapters') deliverChapter(i);
+            continue;
+          }
+          const res = await VSOfflineVoice.synthesize(withStop(c.title) + '\n\n' + c.body, {
+            voiceId, speed: rate, format, paragraphPauseMs: pause, sentencePauseMs: 150, tailMs: 1500, signal: ctrl.signal,
+            onPrepare: (stage, f) => {
+              if (stage === 'engine') ovProgress(f * 0.3, `Downloading the voice engine (one time)… ${Math.round(f * 100)}%`);
+              else if (stage === 'voice') ovProgress(0.3 + f * 0.7, `Downloading the ${v.label} voice (one time)… ${Math.round(f * 100)}%`);
+              else ovProgress(1, 'Getting the voice ready…');
+            },
+            onProgress: (done) => {
+              const all = before + done;
+              if (!synthStart){ synthStart = performance.now(); charsAtStart = all; }
+              const secs = (performance.now() - synthStart) / 1000;
+              const speedCps = secs > 2 ? (all - charsAtStart) / secs : 0;
+              const left = speedCps ? (totalChars - all) / speedCps : NaN;
+              const label = indices.length > 1 ? `Chapter ${n + 1} of ${indices.length}` : c.title.slice(0, 40);
+              ovProgress(all / totalChars, `${label} · ${Math.round(all / totalChars * 100)}%${left ? ' · ' + fmtLeft(left) : ''}`);
+            }
+          });
+          if (c.audioUrl) URL.revokeObjectURL(c.audioUrl);
+          c.ov = { key, blob: res.blob, durationSec: res.durationSec, sampleRate: res.sampleRate };
+          c.blob = res.blob; c.audioUrl = URL.createObjectURL(res.blob); c.durationSec = res.durationSec; c.offline = true;
+          before += len; made++;
+          renderChapters();
+          if (mode === 'chapters') deliverChapter(i);
+        }
+        if (mode === 'book'){
+          ovProgress(1, 'Joining the chapters into one file…');
+          const parts = indices.map(i => chapters[i].ov);
+          const whole = await VSOfflineVoice.joinFiles(parts.map(p => p.blob), format, parts[0].sampleRate);
+          const dur = parts.reduce((s, p) => s + p.durationSec, 0);
+          VSUi.downloadBlob(whole, VSUi.safeFileName(bookName() + (authorEl.value.trim() ? ' - ' + authorEl.value.trim() : '')) + '.' + VSAudio.extForMime(whole.type));
+          if (keep) VSProjects.create({ name: bookName() + (authorEl.value.trim() ? ' — ' + authorEl.value.trim() : ''), type: 'Audiobook', durationSec: dur, audioBlob: whole, meta: { voice: v.label, offline: true, chapters: indices.length } });
+          VSUi.toast(`Saved the whole book as one ${format.toUpperCase()} file (${VSAudio.fmtTime(dur)}, ${VSUi.fmtBytes(whole.size)}).` + (keep ? ' It is also in My Projects.' : ''), 'success', 6500);
+        } else {
+          VSUi.toast(indices.length === 1 ? `Saved “${chapters[indices[0]].title}” as an audio file.` : `Saved ${indices.length} chapter files` + (made < indices.length ? ` (${indices.length - made} were already made and were not read again).` : '.'), 'success', 6000);
+        }
+        if (keep) VSUi.renderDashboard();
+      } catch (err){
+        if (err && err.name === 'AbortError') VSUi.toast('Stopped. Chapters already finished are kept — saving again continues from where it stopped.', 'info', 6000);
+        else {
+          const msg = (err && err.message) || 'unknown error';
+          const hint = navigator.onLine === false ? ' You seem to be offline — the voice needs to download once.'
+            : (/HTTP 40[34]/.test(msg) ? ' This voice can\u2019t be downloaded right now — please choose another voice.' : '');
+          VSUi.toast('Could not make the audio: ' + msg + '.' + hint, 'error', 8000);
+        }
+      } finally {
+        ovBusy = null; ovProg.hidden = true; holdScreen(false); showOvStatus();
+      }
+    }
+    document.addEventListener('vs:view', (e) => { if (e.detail === 'audiobook' && !ovBusy) showOvStatus(); });
+    ovBookBtn.addEventListener('click', () => saveAudio('book'));
+    ovChBtn.addEventListener('click', () => saveAudio('chapters'));
+    fillOvVoices();
 
     $('ab-split-btn').addEventListener('click', () => {
       const text = textEl.value;
@@ -1605,7 +1782,16 @@ document.addEventListener('DOMContentLoaded', () => {
     async function showUsage(){
       const used = await VSStorage.ownUsageBytes();
       $('set-data-usage').textContent = `VoiceStudio is using about ${VSUi.fmtBytes(used)} on this device (${VSProjects.all().length} projects, ${VSProjects.allVoices().length} voices).`;
+      const ov = await VSOfflineVoice.storedBytes();
+      $('set-ov-usage').textContent = ov ? `Downloaded voices and voice engine: ${VSUi.fmtBytes(ov)}.` : 'No on-device voices downloaded yet.';
+      $('set-ov-clear').disabled = !ov;
     }
+    $('set-ov-clear').addEventListener('click', async () => {
+      if (!confirm('Remove all downloaded on-device voices from this device? Your projects and audio files are not affected. Voices download again the next time you save audio.')) return;
+      await VSOfflineVoice.removeAll();
+      VSUi.toast('Downloaded voices removed.', 'success');
+      showUsage();
+    });
     $('set-backup-btn').addEventListener('click', async () => {
       dataStatus.textContent = 'Preparing backup…'; dataStatus.className = 'field-hint';
       try {

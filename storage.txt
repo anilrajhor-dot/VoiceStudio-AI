@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — storage.js  (v2.1.0)
+   VoiceStudio AI — storage.js  (v2.2.0)
    Local persistence layer. Uses localStorage for structured
    records (projects, voices, settings) and IndexedDB for
    larger binary blobs (recorded/generated audio), so the app
@@ -18,7 +18,8 @@ const VSStorage = (() => {
     entered:  'vs_entered',
     abDraft:  'vs_ab_draft',
     abResume: 'vs_ab_resume',
-    samplesMarked: 'vs_samples_marked_v2'
+    samplesMarked: 'vs_samples_marked_v2',
+    offlineVoice: 'vs_offline_voice'
   };
 
   const DB_NAME = 'voicestudio_ai';
