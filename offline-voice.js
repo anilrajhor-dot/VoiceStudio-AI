@@ -1,5 +1,5 @@
 /* =========================================================
-   VoiceStudio AI — offline-voice.js  (v2.3.0)
+   VoiceStudio AI — offline-voice.js  (v2.4.0)
    On-device voices that SAVE speech as audio files.
 
    Device voices (speech.js) can only speak aloud; browsers do
@@ -31,7 +31,7 @@ const VSOfflineVoice = (() => {
   const PHON = ['https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/', 'https://unpkg.com/@diffusionstudio/piper-wasm@1.0.0/build/'];
   const LAME = ['https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js', 'https://unpkg.com/lamejs@1.2.1/lame.min.js'];
   const ENGINE_MB = 30;
-  const WORKER_URL = 'offline-voice-worker.js?v=2.3.0';
+  const WORKER_URL = 'offline-voice-worker.js?v=2.4.0';
 
   /* Voices per app language. "mirror: false" = only on the official Piper repository. */
   const VOICES = [
@@ -377,6 +377,31 @@ const VSOfflineVoice = (() => {
   }
 
   /* ---------- Making the audio ---------- */
+  /* v2.4.0: a phone can stop the voice engine part-way through a long book ("Aborted()").
+     Close it, start it again and carry on from the same sentence; if that sentence still
+     fails, read it as two shorter halves. */
+  async function speak(text, opts, depth){
+    for (let attempt = 0; attempt < 2; attempt++){
+      try {
+        await prepare(opts.voiceId, { signal: opts.signal });
+        return await call('synth', { text, speed: opts.speed || 1 });
+      } catch (e){
+        if (e && e.name === 'AbortError') throw e;
+        failAll(new Error('Voice engine restarted'));
+        if (attempt === 1){
+          const words = text.split(/\s+/);
+          if (depth >= 2 || words.length < 4) throw e;
+          const half = Math.ceil(words.length / 2);
+          const a = await speak(words.slice(0, half).join(' '), opts, depth + 1);
+          const b = await speak(words.slice(half).join(' '), opts, depth + 1);
+          const pcm = new Float32Array(a.pcm.length + b.pcm.length);
+          pcm.set(a.pcm); pcm.set(b.pcm, a.pcm.length);
+          return { pcm };
+        }
+      }
+    }
+  }
+
   /**
    * Turns text into audio with an on-device voice.
    * opts: { voiceId, speed, format:'mp3'|'wav', sentencePauseMs, paragraphPauseMs, tailMs,
@@ -394,7 +419,7 @@ const VSOfflineVoice = (() => {
     let done = 0;
     for (const piece of list){
       if (opts.signal && opts.signal.aborted) throw abortError();
-      const r = await call('synth', { text: piece.text, speed: opts.speed || 1 });
+      const r = await speak(piece.text, opts, 0);
       if (opts.signal && opts.signal.aborted) throw abortError();
       if (r.pcm && r.pcm.length) enc.push(r.pcm);
       enc.push(silence(piece.endOfParagraph ? (opts.paragraphPauseMs != null ? opts.paragraphPauseMs : 500) : (opts.sentencePauseMs != null ? opts.sentencePauseMs : 150)));
